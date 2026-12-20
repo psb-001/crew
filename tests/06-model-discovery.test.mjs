@@ -5,7 +5,9 @@ import fsp from 'node:fs/promises';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
+import * as hostModule from '../dist/host/index.mjs';
 import {
+  createOpenCodeCliAdapter,
   parseOpenCodeModelsOutput,
   parseAgyModelsOutput,
   getCuratedProviderCatalog,
@@ -177,6 +179,148 @@ describe('06 · Provider Model Discovery, CLI Parsers, Live HTTP Discovery & Cac
 
     assert.deepEqual(parseOpenCodeModelsOutput(''), []);
     assert.deepEqual(parseOpenCodeModelsOutput('   \n\n\t\n'), []);
+  });
+
+  // ==========================================================================
+  // 1b. Multi-segment OpenCode model IDs (e.g. openrouter/vendor/model)
+  // ==========================================================================
+  it('parses and accepts multi-segment OpenCode model IDs in parseOpenCodeModelsOutput and OpenCode model validation', async () => {
+    const multiSegId = 'openrouter/anthropic/claude-sonnet-4';
+    const secondaryMultiSegId = 'openrouter/meta-llama/llama-3.3-70b-instruct:free';
+
+    const parsed = parseOpenCodeModelsOutput(
+      [
+        `\x1b[32m${multiSegId}\x1b[0m`,
+        multiSegId, // duplicate after ANSI stripping
+        secondaryMultiSegId,
+        'openrouter//claude-sonnet-4',
+        '--evil/anthropic/claude-sonnet-4',
+      ].join('\n'),
+    );
+
+    assert.deepEqual(
+      parsed.map((m) => m.id),
+      [multiSegId, secondaryMultiSegId],
+    );
+
+    const byId = new Map(parsed.map((m) => [m.id, m]));
+
+    const openRouterClaude = byId.get(multiSegId);
+    assert.ok(openRouterClaude, `expected ${multiSegId} to be parsed`);
+    assert.equal(openRouterClaude.id, multiSegId);
+    assert.equal(openRouterClaude.label, multiSegId);
+    assert.equal(openRouterClaude.provider, 'opencode-cli');
+    assert.equal(openRouterClaude.group, 'openrouter');
+    assert.equal(openRouterClaude.source, 'cli-live');
+
+    const openRouterLlama = byId.get(secondaryMultiSegId);
+    assert.ok(openRouterLlama, `expected ${secondaryMultiSegId} to be parsed`);
+    assert.equal(openRouterLlama.group, 'openrouter');
+    assert.equal(openRouterLlama.provider, 'opencode-cli');
+    assert.equal(openRouterLlama.source, 'cli-live');
+
+    // Directly exercise isValidOpenCodeModel when exported from dist/host/index.mjs
+    if (typeof hostModule.isValidOpenCodeModel === 'function') {
+      assert.equal(hostModule.isValidOpenCodeModel(multiSegId), true);
+      assert.equal(hostModule.isValidOpenCodeModel(secondaryMultiSegId), true);
+      assert.equal(hostModule.isValidOpenCodeModel('openrouter//claude-sonnet-4'), false);
+      assert.equal(hostModule.isValidOpenCodeModel('openrouter/anthropic/'), false);
+      assert.equal(hostModule.isValidOpenCodeModel('--evil/anthropic/claude-sonnet-4'), false);
+    }
+
+    // Verify isValidOpenCodeModel acceptance & rejection end-to-end via createOpenCodeCliAdapter
+    const tmpDir = makeTempDir('crew-opencode-multiseg-', cleanups);
+    const argsFile = path.join(tmpDir, 'opencode-args.txt');
+    const fakeOpenCode = writeExecutableShellScript(
+      tmpDir,
+      'fake-opencode-multiseg',
+      [
+        'cat >/dev/null',
+        `printf '%s\\n' "$@" > ${shQuote(argsFile)}`,
+        `printf '{"type":"step_start","sessionID":"ses_multiseg_1"}\\n'`,
+        `printf '{"type":"text","sessionID":"ses_multiseg_1","part":{"text":"ok"}}\\n'`,
+        `printf '{"type":"step_finish","sessionID":"ses_multiseg_1","part":{"reason":"stop"}}\\n'`,
+      ].join('\n'),
+    );
+
+    const validAdapter = createOpenCodeCliAdapter({
+      provider: 'opencode-cli',
+      model: multiSegId,
+      cwd: tmpDir,
+      binaryPath: fakeOpenCode,
+    });
+    cleanups.push(() => validAdapter.dispose?.());
+
+    assert.equal(
+      validAdapter.model,
+      multiSegId,
+      'createOpenCodeCliAdapter must accept multi-segment OpenCode model IDs via isValidOpenCodeModel',
+    );
+
+    const turnEvents = [];
+    for await (const evt of validAdapter.runTurn(
+      {
+        systemPrompt: 'sys',
+        messages: [{ role: 'user', content: 'ping' }],
+        tools: [],
+        planOnly: true,
+        capabilities: { read: true, proposeEdit: false, runCommand: false, askQuestion: false },
+      },
+      new AbortController().signal,
+    )) {
+      turnEvents.push(evt);
+    }
+
+    assert.equal(
+      turnEvents.some((e) => e.type === 'error'),
+      false,
+      `multi-segment OpenCode model "${multiSegId}" must not fail model validation`,
+    );
+    assert.equal(
+      turnEvents.filter((e) => e.type === 'text_delta').map((e) => e.text).join(''),
+      'ok',
+    );
+
+    const passedArgv = (await fsp.readFile(argsFile, 'utf8')).trim().split('\n');
+    const modelFlagIdx = passedArgv.indexOf('--model');
+    assert.ok(modelFlagIdx >= 0, 'expected --model flag in opencode invocation');
+    assert.equal(passedArgv[modelFlagIdx + 1], multiSegId);
+
+    for (const badMultiSegId of [
+      'openrouter//claude-sonnet-4',
+      'openrouter/anthropic/',
+      '--evil/anthropic/claude-sonnet-4',
+    ]) {
+      const badAdapter = createOpenCodeCliAdapter({
+        provider: 'opencode-cli',
+        model: badMultiSegId,
+        cwd: tmpDir,
+        binaryPath: fakeOpenCode,
+      });
+      cleanups.push(() => badAdapter.dispose?.());
+
+      assert.equal(
+        badAdapter.model,
+        'opencode',
+        `malformed multi-segment model "${badMultiSegId}" must not be accepted`,
+      );
+      const badEvents = [];
+      for await (const evt of badAdapter.runTurn(
+        {
+          systemPrompt: 'sys',
+          messages: [{ role: 'user', content: 'ping' }],
+          tools: [],
+          planOnly: true,
+          capabilities: { read: true, proposeEdit: false, runCommand: false, askQuestion: false },
+        },
+        new AbortController().signal,
+      )) {
+        badEvents.push(evt);
+      }
+      assert.equal(badEvents.length, 1);
+      assert.equal(badEvents[0].type, 'error');
+      assert.match(badEvents[0].message, /Invalid OpenCode model/i);
+    }
   });
 
   // ==========================================================================

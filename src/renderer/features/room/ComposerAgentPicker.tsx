@@ -159,7 +159,7 @@ const EFFORT_SHORT_MAP: Record<EffortLevel, string> = {
   xhigh: 'XHigh',
 };
 
-const OPENCODE_MODEL_RE = /^[^/\s]+\/[^/\s]+$/;
+const OPENCODE_MODEL_RE = /^[A-Za-z0-9][A-Za-z0-9._:@-]*(?:\/[A-Za-z0-9][A-Za-z0-9._:@-]*)+$/;
 const UNSAFE_SHELL_CHAR_RE = /[;&|`$<>\\'"!*?[\]{}()]/;
 
 function isSafeCliOptionValue(value: string): boolean {
@@ -277,6 +277,7 @@ export function ComposerAgentPicker({
 
   // Inline Effort update state
   const [savingEffort, setSavingEffort] = useState(false);
+  const savingAgentPatch = savingModel || savingEffort;
 
   // Dynamic horizontal & vertical bounds clamping so upward popovers never overflow narrow viewports (e.g. 940x560)
   const [popoverShiftX, setPopoverShiftX] = useState(0);
@@ -343,7 +344,10 @@ export function ComposerAgentPicker({
       const seq = ++modelsFetchSeqRef.current;
       setLoadingModelsProvider(provider);
       try {
-        await loadModelsForProvider(provider, refresh);
+        const res = await loadModelsForProvider(provider, refresh);
+        if (!res && refresh) {
+          notify('error', 'Could not refresh models. Check your connection or CLI installation.');
+        }
       } catch (err) {
         if (refresh) {
           notify(
@@ -806,7 +810,7 @@ export function ComposerAgentPicker({
   );
 
   const handleSelectModelOption = async (nextModel: string) => {
-    if (!pinnedAgent || savingModel || !canWrite) return;
+    if (!pinnedAgent || savingAgentPatch || !canWrite) return;
     const trimmed = nextModel.trim();
     if (trimmed === pinnedAgent.model.trim()) {
       setActivePopover(null);
@@ -834,7 +838,7 @@ export function ComposerAgentPicker({
 
   const handleSaveCustomModel = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!pinnedAgent || savingModel || !canWrite) return;
+    if (!pinnedAgent || savingAgentPatch || !canWrite) return;
 
     const trimmed = customModelInput.trim();
     const validationErr = validateModelOverride(pinnedAgent.provider, trimmed);
@@ -869,7 +873,7 @@ export function ComposerAgentPicker({
   };
 
   const handleSelectEffort = async (nextEffort: EffortLevel) => {
-    if (!pinnedAgent || savingEffort || !canWrite) return;
+    if (!pinnedAgent || savingAgentPatch || !canWrite) return;
     setActivePopover(null);
     if (pinnedAgent.effort === nextEffort) return;
 
@@ -1493,7 +1497,7 @@ export function ComposerAgentPicker({
             type="button"
             data-testid="composer-model-pill"
             data-crew-model-picker="true"
-            disabled={!canWrite || savingModel}
+            disabled={!canWrite || savingAgentPatch}
             aria-haspopup="dialog"
             aria-expanded={modelMenuOpen}
             aria-label="Select model"
@@ -1750,7 +1754,7 @@ export function ComposerAgentPicker({
                       role="option"
                       aria-selected={pinnedExplicitModel === ''}
                       data-testid="composer-model-option-default"
-                      disabled={!canWrite || savingModel}
+                      disabled={!canWrite || savingAgentPatch}
                       onClick={() => void handleSelectModelOption('')}
                       className="dropdown-item"
                       style={{
@@ -1837,7 +1841,7 @@ export function ComposerAgentPicker({
                             role="option"
                             aria-selected={isSelected}
                             data-testid={`composer-model-option-${model.id}`}
-                            disabled={!canWrite || savingModel}
+                            disabled={!canWrite || savingAgentPatch}
                             onClick={() => void handleSelectModelOption(model.id)}
                             className="dropdown-item"
                             title={
@@ -1916,7 +1920,7 @@ export function ComposerAgentPicker({
                     data-testid="composer-model-custom-input"
                     className="input input-sm mono"
                     value={customModelInput}
-                    disabled={!canWrite || savingModel}
+                    disabled={!canWrite || savingAgentPatch}
                     onChange={(e) => {
                       setCustomModelInput(e.target.value);
                       if (customModelError) setCustomModelError(null);
@@ -1931,7 +1935,7 @@ export function ComposerAgentPicker({
                     className="btn btn-secondary btn-xs"
                     disabled={
                       !canWrite ||
-                      savingModel ||
+                      savingAgentPatch ||
                       customModelInput.trim() === pinnedExplicitModel
                     }
                     style={{ height: 26, padding: '0 9px', flexShrink: 0 }}
@@ -1964,7 +1968,7 @@ export function ComposerAgentPicker({
             ref={effortTriggerRef}
             type="button"
             data-crew-effort-picker="true"
-            disabled={!canWrite || savingEffort}
+            disabled={!canWrite || savingAgentPatch}
             aria-haspopup="menu"
             aria-expanded={effortMenuOpen}
             aria-label={`Reasoning effort: ${EFFORT_SHORT_MAP[pinnedAgent.effort]}. Click to change.`}
@@ -2047,6 +2051,7 @@ export function ComposerAgentPicker({
                     type="button"
                     role="menuitemradio"
                     aria-checked={isSelected}
+                    disabled={!canWrite || savingAgentPatch}
                     onClick={() => void handleSelectEffort(opt.value)}
                     className="dropdown-item"
                     style={{

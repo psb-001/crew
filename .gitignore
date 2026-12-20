@@ -10,9 +10,7 @@ out/
 
 # Local SQLite databases & app runtime data
 .crew-data/
-*.sqlite
-*.sqlite-wal
-*.sqlite-shm
+*.sqlite*
 *.db
 *.db-wal
 *.db-shm

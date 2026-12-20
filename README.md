@@ -103,10 +103,9 @@ npm run dev:renderer
 
 ## Packaging macOS `Crew.app`
 
-Crew ships a zero-dependency native macOS packager ([scripts/package-mac.mjs](./scripts/package-mac.mjs)) that compiles `Crew.icns` from `public/brand/crew-logo-mark.svg`, bundles Electron + `dist/` + `public/` + runtime `ws`, rebrands the executable, helper bundles, and `Info.plist` (`dev.crew.desktop`), strips extended attributes, and ad-hoc signs and verifies the bundle.
+Crew ships a zero-dependency native macOS packager ([scripts/package-mac.mjs](./scripts/package-mac.mjs)) that compiles `Crew.icns` from `public/brand/crew-logo-mark.svg`, bundles Electron + `dist/` + `public/` + runtime `ws`, rebrands the executable, helper bundles, and `Info.plist` (`dev.crew.desktop`), strips extended attributes, and ad-hoc signs and verifies the bundle (`npm run package:mac` runs `npm run build` automatically first).
 
 ```bash
-npm run build
 npm run package:mac
 open release/Crew.app
 ```
@@ -140,3 +139,4 @@ The Node test suite (`tests/*.test.mjs`) covers:
 3. `03-desktop-git-host-e2e.test.mjs` — Root containment, Git worktrees, fenced proposal execution, and HostRuntime E2E.
 4. `04-cli-harnesses.test.mjs` — `claude-cli`, `opencode-cli`, `agy-cli`, and `codex-cli` streaming, sandboxing, and resume behavior.
 5. `05-remote-server-and-hardening.test.mjs` — Standalone `scrypt` auth, `--server-token` gating, CSP pinning, and remote security boundaries.
+6. `06-model-discovery.test.mjs` — Provider model discovery: `opencode` and `agy` CLI parsers, curated catalogs, live `/v1/models` HTTP discovery, TTL caching, and API-key redaction.

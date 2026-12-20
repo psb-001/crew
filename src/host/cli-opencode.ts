@@ -21,13 +21,15 @@ import {
 
 const MAX_DETAIL_CHARS = 180;
 const MAX_STDERR_CHARS = 16_384;
-const OPENCODE_MODEL_RE = /^[^/\s]+\/[^/\s]+$/;
+const OPENCODE_MODEL_RE =
+  /^[A-Za-z0-9][A-Za-z0-9._:@-]*(?:\/[A-Za-z0-9][A-Za-z0-9._:@-]*)+$/;
 const ENOENT_HELP_MESSAGE =
   "opencode CLI not found on PATH. Install OpenCode (brew install opencode / opencode.ai) and sign in with 'opencode auth login'.";
 
 /**
- * OpenCode CLI `--model` requires `provider/model` (or `provider/model#variant`) format
- * and must pass CLI option safety checks.
+ * OpenCode CLI `--model` requires `provider/model` (including multi-segment IDs such as
+ * `openrouter/anthropic/claude-sonnet-4`) with safe alphanumeric-led segments, and must pass
+ * CLI option safety checks.
  */
 export function isValidOpenCodeModel(model: string): boolean {
   return isSafeCliOptionValue(model) && OPENCODE_MODEL_RE.test(model);
