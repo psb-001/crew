@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Crew — Swiss Editorial Monogram</title>
+  <defs>
+    <!-- Matte Obsidian Plinth -->
+    <linearGradient id="crew-min-bg" x1="48" y1="16" x2="464" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D1E25" />
+      <stop offset="52%" stop-color="#111217" />
+      <stop offset="100%" stop-color="#0B0C10" />
+    </linearGradient>
+
+    <!-- Quiet Kumo Hairline Rim -->
+    <linearGradient id="crew-min-rim" x1="64" y1="16" x2="448" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.15" />
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#E8789B" stop-opacity="0.14" />
+    </linearGradient>
+
+    <!-- Uniform-Stroke Crisp Ivory Monogram -->
+    <linearGradient id="crew-min-c" x1="248" y1="112" x2="248" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4F3F7" />
+      <stop offset="62%" stop-color="#EBE9F0" />
+      <stop offset="100%" stop-color="#D8D6DF" />
+    </linearGradient>
+
+    <!-- Graphite-Ivory Precision Cursor Chevron -->
+    <linearGradient id="crew-min-chevron" x1="222" y1="204" x2="312" y2="308" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8D6DF" />
+      <stop offset="100%" stop-color="#9A9BA6" />
+    </linearGradient>
+
+    <!-- Signature Rose Status Dot & Restrained Halo -->
+    <radialGradient id="crew-min-dot-halo" cx="363" cy="256" r="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8789B" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#CC4577" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#CC4577" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="crew-min-dot" x1="348" y1="238" x2="378" y2="274" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5A6BE" />
+      <stop offset="52%" stop-color="#E8789B" />
+      <stop offset="100%" stop-color="#CC4577" />
+    </linearGradient>
+
+    <clipPath id="crew-min-clip">
+      <rect x="16" y="16" width="480" height="480" rx="116" />
+    </clipPath>
+  </defs>
+
+  <!-- Matte Obsidian Squircle Container -->
+  <g clip-path="url(#crew-min-clip)">
+    <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-min-bg)" />
+
+    <!-- Subtle Architectural Inner Hairline Frame -->
+    <rect x="44" y="44" width="424" height="424" rx="88" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="1.5" />
+
+    <!-- Precision Swiss Axis Registration Ticks -->
+    <line x1="256" y1="44" x2="256" y2="66" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.5" />
+    <line x1="256" y1="446" x2="256" y2="468" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.5" />
+    <line x1="44" y1="256" x2="66" y2="256" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.5" />
+    <line x1="446" y1="256" x2="468" y2="256" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.5" />
+  </g>
+  <rect x="16.75" y="16.75" width="478.5" height="478.5" rx="115.25" stroke="url(#crew-min-rim)" stroke-width="1.5" />
+
+  <!-- Uniform-Stroke (48px) Swiss Editorial Crisp Ivory Geometric C -->
+  <path
+    d="M 382 112 L 382 160 L 186 160 L 162 184 L 162 328 L 186 352 L 382 352 L 382 400 L 166 400 L 114 348 L 114 164 L 166 112 Z"
+    fill="url(#crew-min-c)"
+  />
+
+  <!-- Sharp Precision Cursor Chevron (>) in Graphite-Ivory -->
+  <path
+    d="M 222 204 L 260 204 L 312 256 L 260 308 L 222 308 L 274 256 Z"
+    fill="url(#crew-min-chevron)"
+  />
+
+  <!-- Single Crisp Signature Rose Status Dot (Flush with Right C Edge x=382) -->
+  <circle cx="363" cy="256" r="44" fill="url(#crew-min-dot-halo)" />
+  <circle cx="363" cy="256" r="19" fill="url(#crew-min-dot)" />
+</svg>

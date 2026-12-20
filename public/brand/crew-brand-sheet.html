@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crew — Editorial Obsidian &amp; Rose Brand Kit</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <style>
+    :root,
+    [data-theme='dark'] {
+      color-scheme: dark;
+      --bg-canvas: #0E0F13;
+      --bg-subtle: #121318;
+      --bg-surface: #16171C;
+      --bg-elevated: #1E2027;
+      --bg-hover: #252730;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --ink: #F2F1F5;
+      --ink-secondary: #D0CFD8;
+      --ink-muted: #A1A1AB;
+      --ink-faint: #6D6E78;
+      --accent: #E8789B;
+      --accent-hover: #F5A6BE;
+      --accent-solid: #CC4577;
+      --accent-soft: rgba(232, 120, 155, 0.14);
+      --accent-border: rgba(232, 120, 155, 0.36);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.44);
+    }
+
+    [data-theme='light'] {
+      color-scheme: light;
+      --bg-canvas: #F6F4EF;
+      --bg-subtle: #F9F8F4;
+      --bg-surface: #FCFBFA;
+      --bg-elevated: #FFFFFF;
+      --bg-hover: #EEEAE2;
+      --border-subtle: rgba(35, 35, 42, 0.09);
+      --border: rgba(35, 35, 42, 0.12);
+      --border-strong: rgba(35, 35, 42, 0.22);
+      --ink: #23232A;
+      --ink-secondary: #43434E;
+      --ink-muted: #676773;
+      --ink-faint: #8F8F9B;
+      --accent: #B53160;
+      --accent-hover: #99254E;
+      --accent-solid: #B53160;
+      --accent-soft: rgba(181, 49, 96, 0.10);
+      --accent-border: rgba(181, 49, 96, 0.30);
+      --shadow-card: 0 10px 28px rgba(24, 20, 16, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    code, pre, .mono {
+      font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Top Sticky Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--bg-canvas) 86%, transparent);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      border: 1px solid transparent;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .nav-pill:hover {
+      color: var(--ink);
+      background: var(--bg-elevated);
+      border-color: var(--border-subtle);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 550;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .rose-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 36px 28px 96px;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 690px;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 56px;
+      scroll-margin-top: 76px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* 5-Style Showcase Grid */
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(390px, 1fr));
+      gap: 22px;
+    }
+
+    .style-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .style-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .style-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .style-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    .style-file {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .style-summary {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Dual Dark / Warm Paper Light Well */
+    .dual-well {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .well {
+      position: relative;
+      border-radius: 12px;
+      padding: 26px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .well-dark {
+      background:
+        radial-gradient(circle at 60% 0%, rgba(232, 120, 155, 0.06), transparent 68%),
+        #0E0F13;
+      color: #A1A1AB;
+      border-color: rgba(255, 255, 255, 0.09);
+    }
+
+    .well-light {
+      background:
+        radial-gradient(circle at 60% 0%, rgba(181, 49, 96, 0.04), transparent 68%),
+        #F6F4EF;
+      color: #676773;
+      border-color: rgba(35, 35, 42, 0.10);
+    }
+
+    .well-label {
+      position: absolute;
+      top: 9px;
+      left: 11px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    /* Mini Scale Strip inside each card */
+    .mini-scales {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mini-scale-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-scale-label {
+      font-size: 10.5px;
+      color: var(--ink-faint);
+    }
+
+    /* Card Action Row */
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 550;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: translateY(0.5px);
+    }
+
+    .btn-primary {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+      border-color: var(--accent);
+    }
+
+    .btn-grow { flex: 1; min-width: 112px; }
+
+    /* Scale Matrix & 512px True-Size Inspector */
+    .inspector-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .inspector-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 550;
+      color: var(--ink-muted);
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .seg-btn:hover { color: var(--ink); }
+
+    .seg-btn.is-active {
+      background: var(--bg-elevated);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    }
+
+    .scale-stage {
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 28px;
+      flex-wrap: wrap;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .scale-stage.is-dark { background: #0E0F13; color: #A1A1AB; }
+    .scale-stage.is-light { background: #F6F4EF; color: #676773; }
+
+    .scale-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .scale-col-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(128, 128, 140, 0.14);
+    }
+
+    .matrix-table-wrap {
+      margin-top: 22px;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: var(--bg-subtle);
+    }
+
+    table.matrix th, table.matrix td {
+      padding: 14px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.matrix th {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      background: var(--bg-surface);
+    }
+
+    table.matrix td:first-child, table.matrix th:first-child {
+      text-align: left;
+      padding-left: 18px;
+    }
+
+    table.matrix tr:last-child td { border-bottom: none; }
+
+    .matrix-cell-svg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 8px;
+      background: #0E0F13;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    /* Wordmark & Favicon Grid */
+    .lockup-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 960px) {
+      .lockup-grid { grid-template-columns: 1fr; }
+    }
+
+    .wordmark-stage {
+      border-radius: 12px;
+      padding: 36px 24px;
+      background:
+        radial-gradient(circle at 18% 45%, rgba(232, 120, 155, 0.08), transparent 55%),
+        #0E0F13;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wordmark-stage svg {
+      width: 100%;
+      max-width: 580px;
+      height: auto;
+      display: block;
+    }
+
+    /* Browser Tab Mockups for Favicon */
+    .tab-mockups {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tab-bar {
+      border-radius: 10px;
+      padding: 8px 10px 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .tab-bar.is-dark { background: #16171C; border-color: rgba(255,255,255,0.10); }
+    .tab-bar.is-light { background: #EAE6DF; border-color: rgba(35,35,42,0.12); }
+
+    .tab-dots {
+      display: flex;
+      gap: 5px;
+      padding: 0 6px 10px 2px;
+    }
+
+    .tab-dots span {
+      width: 7.5px;
+      height: 7.5px;
+      border-radius: 999px;
+    }
+
+    .tab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px 8px;
+      border-radius: 8px 8px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .tab-bar.is-dark .tab-pill { background: #0E0F13; color: #F2F1F5; }
+    .tab-bar.is-light .tab-pill { background: #F6F4EF; color: #23232A; }
+
+    .favicon-sizes {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 16px;
+      border-radius: 10px;
+      background: #0E0F13;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #A1A1AB;
+    }
+
+    /* Color Swatches */
+    .swatches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 14px;
+    }
+
+    .swatch-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 130ms ease, border-color 140ms ease;
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .swatch-chip {
+      height: 68px;
+      width: 100%;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .swatch-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .swatch-hex {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .swatch-token {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* Usage Code Box */
+    .code-box {
+      background: #121318;
+      color: #F2F1F5;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 12px;
+      padding: 16px 20px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #16171C;
+      color: #F2F1F5;
+      border: 1px solid rgba(232, 120, 155, 0.42);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      font-size: 13px;
+      font-weight: 550;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-id">
+        <div id="topbar-mark"></div>
+        <div>
+          <div class="brand-title">Crew Brand Kit</div>
+          <div class="brand-sub">Editorial Obsidian, Crisp Ivory &amp; Signature Rose</div>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Brand sheet sections">
+        <a class="nav-pill" href="#variants">5 Logo Styles</a>
+        <a class="nav-pill" href="#scales">512 → 16px Scales</a>
+        <a class="nav-pill" href="#wordmark">Wordmark &amp; Favicon</a>
+        <a class="nav-pill" href="#tokens">Color Tokens</a>
+      </nav>
+
+      <button type="button" class="theme-btn" id="page-theme-toggle" aria-label="Toggle page theme">
+        <span class="rose-dot"></span>
+        <span id="page-theme-label">Dark Obsidian</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">
+          <span>Pure Vector SVG · Crew Design System Aligned</span>
+        </div>
+        <h1>Crew Editorial Identity Pack</h1>
+        <p>
+          Five standalone SVG marks built directly from Crew's matte obsidian (<code class="mono">#0E0F13</code>),
+          warm paper (<code class="mono">#F6F4EF</code>), crisp ivory (<code class="mono">#F4F3F7</code>),
+          Kumo hairline rings, and signature rose accent (<code class="mono">#E8789B</code> / <code class="mono">#CC4577</code>).
+          Paired with a horizontal wordmark, 16px-tuned favicon, and <code class="mono">&lt;CrewLogo /&gt;</code> React component.
+        </p>
+      </div>
+      <div class="hero-meta mono">
+        <span class="meta-chip">viewBox 0 0 512 512</span>
+        <span class="meta-chip">squircle rx=116</span>
+        <span class="meta-chip">7 standalone SVGs</span>
+      </div>
+    </section>
+
+    <!-- Section 1: All 5 Variants Side-by-Side -->
+    <section class="section" id="variants">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">01 · Five Editorial Logo Variants</h2>
+          <p class="section-desc">
+            Side-by-side preview on Crew Dark Obsidian (<code class="mono">#0E0F13</code>) and Warm Paper Light (<code class="mono">#F6F4EF</code>) surfaces, with inline scale strips and direct Copy / Download actions.
+          </p>
+        </div>
+      </div>
+      <div class="styles-grid" id="styles-grid"></div>
+    </section>
+
+    <!-- Section 2: True-Scale 512 / 128 / 64 / 32 / 16px Verification -->
+    <section class="section" id="scales">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">02 · Optical Scale Verification (512 / 128 / 64 / 32 / 16px)</h2>
+          <p class="section-desc">
+            Verify full <code class="mono">512px</code> macOS Dock presence down to <code class="mono">38px</code> Home headers and <code class="mono">16px</code> topbar chips across all five variants.
+          </p>
+        </div>
+      </div>
+
+      <div class="inspector-box">
+        <div class="inspector-controls">
+          <div class="seg-group" id="scale-variant-tabs" role="tablist" aria-label="Select logo style for 512px scale check"></div>
+          <div class="seg-group" role="group" aria-label="Stage surface tone">
+            <button type="button" class="seg-btn is-active" data-stage-bg="dark">Dark Obsidian</button>
+            <button type="button" class="seg-btn" data-stage-bg="light">Warm Paper</button>
+          </div>
+        </div>
+
+        <div class="scale-stage is-dark" id="scale-stage"></div>
+
+        <div class="matrix-table-wrap">
+          <table class="matrix" aria-label="All five logo styles across sizes">
+            <thead>
+              <tr>
+                <th>Style</th>
+                <th>128px</th>
+                <th>64px</th>
+                <th>32px</th>
+                <th>16px</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Horizontal Wordmark & Tab Favicon -->
+    <section class="section" id="wordmark">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">03 · Horizontal Wordmark Lockup &amp; Tab Favicon</h2>
+          <p class="section-desc">
+            Pure-vector geometric <code class="mono">CREW</code> letterforms (<code class="mono">640×160</code>) and high-contrast simplified split-arc <code class="mono">favicon.svg</code> (<code class="mono">64×64</code>) engineered for 16px–32px tabs.
+          </p>
+        </div>
+      </div>
+
+      <div class="lockup-grid">
+        <div class="style-card">
+          <div class="style-card-head">
+            <div>
+              <span class="style-badge">Horizontal Lockup</span>
+              <h3 class="style-name">Primary Split-Arc Wordmark</h3>
+            </div>
+            <span class="style-file mono">crew-wordmark.svg</span>
+          </div>
+          <p class="style-summary">
+            Pairs the Signature Rose &amp; Ivory Split-Arc Mark with optically kerned pure-vector <code class="mono">CREW</code> display letterforms in <code class="mono">#F4F3F7</code> and wide-tracked <code class="mono">SHARED AI WORKSPACE</code> subtitle with rose separator dot.
+          </p>
+          <div class="wordmark-stage" id="wordmark-preview"></div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary btn-grow" data-copy="wordmark">Copy SVG</button>
+            <button type="button" class="btn btn-grow" data-download="wordmark">Download .svg</button>
+          </div>
+        </div>
+
+        <div class="style-card">
+          <div class="style-card-head">
+            <div>
+              <span class="style-badge">Browser &amp; Electron Tab</span>
+              <h3 class="style-name">High-Contrast Split-Arc Favicon</h3>
+            </div>
+            <span class="style-file mono">favicon.svg</span>
+          </div>
+          <p class="style-summary">
+            Simplified Signature Rose + Crisp Ivory split-arc <code class="mono">C</code> and rose focal dot on a full-bleed obsidian squircle, tuned for razor-sharp 16px legibility.
+          </p>
+          <div class="favicon-sizes" id="favicon-sizes"></div>
+          <div class="tab-mockups">
+            <div class="tab-bar is-dark">
+              <div class="tab-dots">
+                <span style="background:rgba(255,255,255,0.18)"></span>
+                <span style="background:rgba(255,255,255,0.18)"></span>
+                <span style="background:#E8789B"></span>
+              </div>
+              <div class="tab-pill">
+                <span id="tab-fav-dark"></span>
+                <span>Crew — Workspace</span>
+              </div>
+            </div>
+            <div class="tab-bar is-light">
+              <div class="tab-dots">
+                <span style="background:rgba(35,35,42,0.18)"></span>
+                <span style="background:rgba(35,35,42,0.18)"></span>
+                <span style="background:#B53160"></span>
+              </div>
+              <div class="tab-pill">
+                <span id="tab-fav-light"></span>
+                <span>Crew — Workspace</span>
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary btn-grow" data-copy="favicon">Copy SVG</button>
+            <button type="button" class="btn btn-grow" data-download="favicon">Download .svg</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Real Crew OKLCH & Hex Color Tokens -->
+    <section class="section" id="tokens">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">04 · Crew Design System Palette</h2>
+          <p class="section-desc">
+            True sRGB Hex &amp; OKLCH tokens sourced directly from <code class="mono">src/renderer/styles/tokens.css</code>. Click any swatch to copy its hex value.
+          </p>
+        </div>
+      </div>
+      <div class="swatches-grid" id="swatches-grid"></div>
+    </section>
+
+    <!-- Section 5: React Component Reference -->
+    <section class="section" id="react-usage">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">05 · React Component API</h2>
+          <p class="section-desc">
+            Rendered inline with collision-proof <code class="mono">useId()</code> SVG gradient IDs via <code class="mono">src/renderer/components/CrewLogo.tsx</code>.
+          </p>
+        </div>
+      </div>
+      <pre class="code-box mono"><code>import { CrewLogo } from './components/CrewLogo';
+
+// Variants: 'mark' | 'minimal' | 'worktree' | 'prism' | 'terminal'
+&lt;CrewLogo size={16} variant="mark" title="" /&gt;
+&lt;CrewLogo size={38} variant="mark" title="Crew" /&gt;
+&lt;CrewLogo size={44} variant="prism" title="Crew" /&gt;</code></pre>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="rose-dot"></span>
+    <span id="toast-text">Copied SVG to clipboard</span>
+  </div>
+
+  <script>
+    const SVG_ASSETS = {
+  "mark": {
+    "filename": "crew-logo-mark.svg",
+    "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"512\" height=\"512\" fill=\"none\">\n  <title>Crew \u2014 Editorial Split-Arc Rose Mark<\/title>\n  <defs>\n    <!-- Matte Obsidian Squircle Base -->\n    <linearGradient id=\"crew-mark-bg\" x1=\"44\" y1=\"20\" x2=\"468\" y2=\"492\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#1D1E25\" />\n      <stop offset=\"50%\" stop-color=\"#111217\" />\n      <stop offset=\"100%\" stop-color=\"#0B0C10\" />\n    <\/linearGradient>\n\n    <!-- Ultra-Subtle Warm Rose Ambient Tint (Upper-Right Quadrant, 12% Max) -->\n    <radialGradient id=\"crew-mark-rose-ambient\" cx=\"378\" cy=\"134\" r=\"276\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#E8789B\" stop-opacity=\"0.12\" />\n      <stop offset=\"52%\" stop-color=\"#CC4577\" stop-opacity=\"0.04\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <!-- Deep Velvet Rose-Plum Architectural Depth (Lower-Left) -->\n    <radialGradient id=\"crew-mark-velvet-depth\" cx=\"128\" cy=\"404\" r=\"248\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#25111B\" stop-opacity=\"0.50\" />\n      <stop offset=\"60%\" stop-color=\"#25111B\" stop-opacity=\"0.14\" />\n      <stop offset=\"100%\" stop-color=\"#25111B\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <!-- Soft Editorial Top Surface Sheen -->\n    <radialGradient id=\"crew-mark-sheen\" cx=\"256\" cy=\"18\" r=\"228\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.065\" />\n      <stop offset=\"55%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.015\" />\n      <stop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <!-- Kumo Hairline Inner Rim (Crisp White -> Soft Rose -> Quiet Hairline) -->\n    <linearGradient id=\"crew-mark-rim\" x1=\"64\" y1=\"16\" x2=\"448\" y2=\"496\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.14\" />\n      <stop offset=\"38%\" stop-color=\"#E8789B\" stop-opacity=\"0.22\" />\n      <stop offset=\"74%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.09\" />\n      <stop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.05\" />\n    <\/linearGradient>\n\n    <!-- Upper Arc: Crew Signature Rose Gradient -->\n    <linearGradient id=\"crew-mark-upper-rose\" x1=\"364\" y1=\"138\" x2=\"114\" y2=\"250\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F5A6BE\" />\n      <stop offset=\"46%\" stop-color=\"#E8789B\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" />\n    <\/linearGradient>\n\n    <!-- Lower Arc: Crisp Editorial Ivory Gradient -->\n    <linearGradient id=\"crew-mark-lower-ivory\" x1=\"114\" y1=\"264\" x2=\"364\" y2=\"372\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#D8D6DF\" />\n      <stop offset=\"48%\" stop-color=\"#EAE8F0\" />\n      <stop offset=\"100%\" stop-color=\"#F4F3F7\" />\n    <\/linearGradient>\n\n    <!-- Luminous Rose Focal Node Fill & Restrained Halo -->\n    <radialGradient id=\"crew-mark-node-halo\" cx=\"374\" cy=\"256\" r=\"56\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#E8789B\" stop-opacity=\"0.24\" />\n      <stop offset=\"56%\" stop-color=\"#CC4577\" stop-opacity=\"0.06\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <!-- Refined Editorial Rose Focal Disc (Modern Linear Sheen, Zero Skeuomorphic Glare) -->\n    <linearGradient id=\"crew-mark-node-core\" x1=\"354\" y1=\"234\" x2=\"394\" y2=\"278\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F5A6BE\" />\n      <stop offset=\"52%\" stop-color=\"#E8789B\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" />\n    <\/linearGradient>\n\n    <!-- Hairline Orbital Tether Arc Gradient -->\n    <linearGradient id=\"crew-mark-orbit-arc\" x1=\"324\" y1=\"214\" x2=\"324\" y2=\"298\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F5A6BE\" stop-opacity=\"0.48\" />\n      <stop offset=\"50%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.20\" />\n      <stop offset=\"100%\" stop-color=\"#F4F3F7\" stop-opacity=\"0.44\" />\n    <\/linearGradient>\n\n    <clipPath id=\"crew-mark-clip\">\n      <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" />\n    <\/clipPath>\n  <\/defs>\n\n  <!-- Matte Obsidian Squircle Container -->\n  <g clip-path=\"url(#crew-mark-clip)\">\n    <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-mark-bg)\" />\n    <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-mark-velvet-depth)\" />\n    <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-mark-rose-ambient)\" />\n    <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-mark-sheen)\" />\n\n    <!-- Quiet Architectural Reference Hairline Circle -->\n    <circle cx=\"258\" cy=\"256\" r=\"125\" stroke=\"#FFFFFF\" stroke-opacity=\"0.045\" stroke-width=\"1.5\" />\n  <\/g>\n\n  <!-- Razor-Sharp 1.5px Kumo Hairline Inner Rim -->\n  <rect x=\"16.75\" y=\"16.75\" width=\"478.5\" height=\"478.5\" rx=\"115.25\" stroke=\"url(#crew-mark-rim)\" stroke-width=\"1.5\" />\n\n  <!-- Subtle Hairline Orbital Arc & Two Orbiting Crew Dots -->\n  <path d=\"M 324.97 214.86 A 64 64 0 0 0 324.97 297.14\" stroke=\"url(#crew-mark-orbit-arc)\" stroke-width=\"1.75\" stroke-linecap=\"round\" />\n  <circle cx=\"324.97\" cy=\"214.86\" r=\"7.5\" fill=\"#F5A6BE\" />\n  <circle cx=\"324.97\" cy=\"297.14\" r=\"7.5\" fill=\"#E6E4EC\" />\n\n  <!-- Upper Split-Arc C: Signature Rose (#F5A6BE -> #E8789B -> #CC4577) -->\n  <path\n    d=\"M 365.90 151.80 A 150 150 0 0 0 108.21 248.00 L 158.32 248.00 A 100 100 0 0 1 329.93 186.53 A 25 25 0 0 0 365.90 151.80 Z\"\n    fill=\"url(#crew-mark-upper-rose)\"\n  />\n\n  <!-- Lower Split-Arc C: Crisp Ivory (#F4F3F7 -> #D8D6DF) -->\n  <path\n    d=\"M 108.21 264.00 A 150 150 0 0 0 365.90 360.20 A 25 25 0 0 0 329.93 325.47 A 100 100 0 0 1 158.32 264.00 Z\"\n    fill=\"url(#crew-mark-lower-ivory)\"\n  />\n\n  <!-- Luminous Signature Rose Focal Node at C Opening -->\n  <circle cx=\"374\" cy=\"256\" r=\"56\" fill=\"url(#crew-mark-node-halo)\" />\n  <circle cx=\"374\" cy=\"256\" r=\"34\" stroke=\"#E8789B\" stroke-opacity=\"0.28\" stroke-width=\"1.5\" />\n  <circle cx=\"374\" cy=\"256\" r=\"24\" fill=\"url(#crew-mark-node-core)\" />\n  <circle cx=\"374\" cy=\"256\" r=\"9.5\" fill=\"#FBE0EA\" fill-opacity=\"0.88\" />\n<\/svg>\n"
+  },
+  "minimal": {
+    "filename": "crew-logo-minimal.svg",
+    "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"512\" height=\"512\" fill=\"none\">\n  <title>Crew \u2014 Swiss Editorial Monogram<\/title>\n  <defs>\n    <!-- Matte Obsidian Plinth -->\n    <linearGradient id=\"crew-min-bg\" x1=\"48\" y1=\"16\" x2=\"464\" y2=\"496\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#1D1E25\" />\n      <stop offset=\"52%\" stop-color=\"#111217\" />\n      <stop offset=\"100%\" stop-color=\"#0B0C10\" />\n    <\/linearGradient>\n\n    <!-- Quiet Kumo Hairline Rim -->\n    <linearGradient id=\"crew-min-rim\" x1=\"64\" y1=\"16\" x2=\"448\" y2=\"496\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.15\" />\n      <stop offset=\"48%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.08\" />\n      <stop offset=\"100%\" stop-color=\"#E8789B\" stop-opacity=\"0.14\" />\n    <\/linearGradient>\n\n    <!-- Uniform-Stroke Crisp Ivory Monogram -->\n    <linearGradient id=\"crew-min-c\" x1=\"248\" y1=\"112\" x2=\"248\" y2=\"400\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F4F3F7\" />\n      <stop offset=\"62%\" stop-color=\"#EBE9F0\" />\n      <stop offset=\"100%\" stop-color=\"#D8D6DF\" />\n    <\/linearGradient>\n\n    <!-- Graphite-Ivory Precision Cursor Chevron -->\n    <linearGradient id=\"crew-min-chevron\" x1=\"222\" y1=\"204\" x2=\"312\" y2=\"308\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#D8D6DF\" />\n      <stop offset=\"100%\" stop-color=\"#9A9BA6\" />\n    <\/linearGradient>\n\n    <!-- Signature Rose Status Dot & Restrained Halo -->\n    <radialGradient id=\"crew-min-dot-halo\" cx=\"363\" cy=\"256\" r=\"44\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#E8789B\" stop-opacity=\"0.24\" />\n      <stop offset=\"55%\" stop-color=\"#CC4577\" stop-opacity=\"0.05\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <linearGradient id=\"crew-min-dot\" x1=\"348\" y1=\"238\" x2=\"378\" y2=\"274\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F5A6BE\" />\n      <stop offset=\"52%\" stop-color=\"#E8789B\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" />\n    <\/linearGradient>\n\n    <clipPath id=\"crew-min-clip\">\n      <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" />\n    <\/clipPath>\n  <\/defs>\n\n  <!-- Matte Obsidian Squircle Container -->\n  <g clip-path=\"url(#crew-min-clip)\">\n    <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-min-bg)\" />\n\n    <!-- Subtle Architectural Inner Hairline Frame -->\n    <rect x=\"44\" y=\"44\" width=\"424\" height=\"424\" rx=\"88\" stroke=\"#FFFFFF\" stroke-opacity=\"0.055\" stroke-width=\"1.5\" />\n\n    <!-- Precision Swiss Axis Registration Ticks -->\n    <line x1=\"256\" y1=\"44\" x2=\"256\" y2=\"66\" stroke=\"#FFFFFF\" stroke-opacity=\"0.10\" stroke-width=\"1.5\" />\n    <line x1=\"256\" y1=\"446\" x2=\"256\" y2=\"468\" stroke=\"#FFFFFF\" stroke-opacity=\"0.10\" stroke-width=\"1.5\" />\n    <line x1=\"44\" y1=\"256\" x2=\"66\" y2=\"256\" stroke=\"#FFFFFF\" stroke-opacity=\"0.10\" stroke-width=\"1.5\" />\n    <line x1=\"446\" y1=\"256\" x2=\"468\" y2=\"256\" stroke=\"#FFFFFF\" stroke-opacity=\"0.10\" stroke-width=\"1.5\" />\n  <\/g>\n  <rect x=\"16.75\" y=\"16.75\" width=\"478.5\" height=\"478.5\" rx=\"115.25\" stroke=\"url(#crew-min-rim)\" stroke-width=\"1.5\" />\n\n  <!-- Uniform-Stroke (48px) Swiss Editorial Crisp Ivory Geometric C -->\n  <path\n    d=\"M 382 112 L 382 160 L 186 160 L 162 184 L 162 328 L 186 352 L 382 352 L 382 400 L 166 400 L 114 348 L 114 164 L 166 112 Z\"\n    fill=\"url(#crew-min-c)\"\n  />\n\n  <!-- Sharp Precision Cursor Chevron (>) in Graphite-Ivory -->\n  <path\n    d=\"M 222 204 L 260 204 L 312 256 L 260 308 L 222 308 L 274 256 Z\"\n    fill=\"url(#crew-min-chevron)\"\n  />\n\n  <!-- Single Crisp Signature Rose Status Dot (Flush with Right C Edge x=382) -->\n  <circle cx=\"363\" cy=\"256\" r=\"44\" fill=\"url(#crew-min-dot-halo)\" />\n  <circle cx=\"363\" cy=\"256\" r=\"19\" fill=\"url(#crew-min-dot)\" />\n<\/svg>\n"
+  },
+  "worktree": {
+    "filename": "crew-logo-worktree.svg",
+    "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"512\" height=\"512\" fill=\"none\">\n  <title>Crew \u2014 Editorial Git Worktree Convergence<\/title>\n  <defs>\n    <!-- Matte Obsidian Blueprint Surface -->\n    <linearGradient id=\"crew-wt-bg\" x1=\"48\" y1=\"20\" x2=\"464\" y2=\"492\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#1D1E25\" />\n      <stop offset=\"52%\" stop-color=\"#111217\" />\n      <stop offset=\"100%\" stop-color=\"#0B0C10\" />\n    <\/linearGradient>\n\n    <!-- Restrained Upper-Right Rose Ambient Wash -->\n    <radialGradient id=\"crew-wt-rose-wash\" cx=\"358\" cy=\"158\" r=\"244\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#E8789B\" stop-opacity=\"0.12\" />\n      <stop offset=\"54%\" stop-color=\"#CC4577\" stop-opacity=\"0.035\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <!-- Kumo Hairline Rim -->\n    <linearGradient id=\"crew-wt-rim\" x1=\"48\" y1=\"16\" x2=\"464\" y2=\"496\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.14\" />\n      <stop offset=\"40%\" stop-color=\"#E8789B\" stop-opacity=\"0.22\" />\n      <stop offset=\"80%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.08\" />\n      <stop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.05\" />\n    <\/linearGradient>\n\n    <!-- Mainline C Trunk (Crisp Ivory) -->\n    <linearGradient id=\"crew-wt-trunk\" x1=\"120\" y1=\"118\" x2=\"358\" y2=\"394\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F4F3F7\" />\n      <stop offset=\"56%\" stop-color=\"#E4E2EB\" />\n      <stop offset=\"100%\" stop-color=\"#CCCAD4\" />\n    <\/linearGradient>\n\n    <!-- Isolated Active Worktree Branch (Signature Rose) -->\n    <linearGradient id=\"crew-wt-rose-branch\" x1=\"120\" y1=\"256\" x2=\"358\" y2=\"160\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#CC4577\" />\n      <stop offset=\"52%\" stop-color=\"#E8789B\" />\n      <stop offset=\"100%\" stop-color=\"#F5A6BE\" />\n    <\/linearGradient>\n\n    <!-- Quiet Secondary Sync Branch (Cool Graphite) -->\n    <linearGradient id=\"crew-wt-graphite-branch\" x1=\"120\" y1=\"256\" x2=\"358\" y2=\"352\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#5B5D6B\" />\n      <stop offset=\"58%\" stop-color=\"#8B8D9B\" />\n      <stop offset=\"100%\" stop-color=\"#C8C7D2\" />\n    <\/linearGradient>\n\n    <!-- Subtle Merge Node Halo -->\n    <radialGradient id=\"crew-wt-merge-halo\" cx=\"357.27\" cy=\"160.14\" r=\"46\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#E8789B\" stop-opacity=\"0.26\" />\n      <stop offset=\"58%\" stop-color=\"#CC4577\" stop-opacity=\"0.06\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <clipPath id=\"crew-wt-clip\">\n      <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" />\n    <\/clipPath>\n  <\/defs>\n\n  <!-- Matte Obsidian Squircle -->\n  <g clip-path=\"url(#crew-wt-clip)\">\n    <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-wt-bg)\" />\n    <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-wt-rose-wash)\" />\n\n    <!-- Subtle Architectural Blueprint Crosshair Ticks -->\n    <g stroke=\"#FFFFFF\" stroke-opacity=\"0.07\" stroke-width=\"1.5\" stroke-linecap=\"round\">\n      <line x1=\"128\" y1=\"118\" x2=\"128\" y2=\"138\" />\n      <line x1=\"118\" y1=\"128\" x2=\"138\" y2=\"128\" />\n\n      <line x1=\"384\" y1=\"118\" x2=\"384\" y2=\"138\" />\n      <line x1=\"374\" y1=\"128\" x2=\"394\" y2=\"128\" />\n\n      <line x1=\"128\" y1=\"374\" x2=\"128\" y2=\"394\" />\n      <line x1=\"118\" y1=\"384\" x2=\"138\" y2=\"384\" />\n\n      <line x1=\"384\" y1=\"374\" x2=\"384\" y2=\"394\" />\n      <line x1=\"374\" y1=\"384\" x2=\"394\" y2=\"384\" />\n\n      <line x1=\"258\" y1=\"246\" x2=\"258\" y2=\"266\" />\n      <line x1=\"248\" y1=\"256\" x2=\"268\" y2=\"256\" />\n    <\/g>\n\n    <!-- Quiet Perimeter Scale Ticks -->\n    <g stroke=\"#FFFFFF\" stroke-opacity=\"0.06\" stroke-width=\"1.5\">\n      <line x1=\"258\" y1=\"36\" x2=\"258\" y2=\"54\" />\n      <line x1=\"258\" y1=\"458\" x2=\"258\" y2=\"476\" />\n      <line x1=\"36\" y1=\"256\" x2=\"54\" y2=\"256\" />\n      <line x1=\"458\" y1=\"256\" x2=\"476\" y2=\"256\" />\n    <\/g>\n  <\/g>\n  <rect x=\"16.75\" y=\"16.75\" width=\"478.5\" height=\"478.5\" rx=\"115.25\" stroke=\"url(#crew-wt-rim)\" stroke-width=\"1.5\" />\n\n  <!-- Subtle Rose Merge Halo -->\n  <circle cx=\"357.27\" cy=\"160.14\" r=\"46\" fill=\"url(#crew-wt-merge-halo)\" />\n\n  <!-- Quiet Secondary Sync Branch (Monotonic C1 Mirror in Architectural Graphite) -->\n  <path\n    d=\"M 120 256 C 120 314, 178 334, 238 334 C 288 334, 326 336, 357.27 351.86\"\n    stroke=\"url(#crew-wt-graphite-branch)\"\n    stroke-width=\"14\"\n    stroke-linecap=\"round\"\n  />\n\n  <!-- Isolated Signature Rose Worktree Branch (Smooth Monotonic C1 Fork & Convergence) -->\n  <path\n    d=\"M 120 256 C 120 198, 178 178, 238 178 C 288 178, 326 176, 357.27 160.14\"\n    stroke=\"url(#crew-wt-rose-branch)\"\n    stroke-width=\"18\"\n    stroke-linecap=\"round\"\n  />\n\n  <!-- Primary Ivory Mainline C Trunk -->\n  <path\n    d=\"M 357.27 160.14 A 138 138 0 1 0 357.27 351.86\"\n    stroke=\"url(#crew-wt-trunk)\"\n    stroke-width=\"24\"\n    stroke-linecap=\"round\"\n  />\n\n  <!-- Crisp Editorial Commit & Merge Nodes -->\n  <!-- Left Root Fork Node -->\n  <g>\n    <circle cx=\"120\" cy=\"256\" r=\"22\" fill=\"#101116\" stroke=\"#F4F3F7\" stroke-width=\"7\" />\n    <circle cx=\"120\" cy=\"256\" r=\"6.5\" fill=\"#F4F3F7\" />\n  <\/g>\n\n  <!-- Active Signature Rose Worktree Commit Node -->\n  <g>\n    <circle cx=\"238\" cy=\"178\" r=\"15\" fill=\"#101116\" stroke=\"#E8789B\" stroke-width=\"6\" />\n    <circle cx=\"238\" cy=\"178\" r=\"4.8\" fill=\"#FBE0EA\" />\n  <\/g>\n\n  <!-- Quiet Graphite Sync Commit Node -->\n  <g>\n    <circle cx=\"238\" cy=\"334\" r=\"13\" fill=\"#101116\" stroke=\"#9A9BA8\" stroke-width=\"5\" />\n    <circle cx=\"238\" cy=\"334\" r=\"4\" fill=\"#D8D6DF\" />\n  <\/g>\n\n  <!-- Top-Right Signature Rose Merge Commit Node -->\n  <g>\n    <circle cx=\"357.27\" cy=\"160.14\" r=\"24\" fill=\"#101116\" stroke=\"#E8789B\" stroke-width=\"7.5\" />\n    <circle cx=\"357.27\" cy=\"160.14\" r=\"8.5\" fill=\"#FBE0EA\" />\n  <\/g>\n\n  <!-- Bottom-Right Ivory Base Commit Node -->\n  <g>\n    <circle cx=\"357.27\" cy=\"351.86\" r=\"22\" fill=\"#101116\" stroke=\"#EAE8F0\" stroke-width=\"7\" />\n    <circle cx=\"357.27\" cy=\"351.86\" r=\"7.5\" fill=\"#E8789B\" />\n  <\/g>\n<\/svg>\n"
+  },
+  "prism": {
+    "filename": "crew-logo-prism.svg",
+    "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"512\" height=\"512\" fill=\"none\">\n  <title>Crew \u2014 Rose-Quartz Architectural Facet<\/title>\n  <defs>\n    <!-- Obsidian-Velvet Squircle Backdrop -->\n    <linearGradient id=\"crew-prism-bg\" x1=\"48\" y1=\"16\" x2=\"464\" y2=\"496\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#1E1B24\" />\n      <stop offset=\"48%\" stop-color=\"#121017\" />\n      <stop offset=\"100%\" stop-color=\"#0A090E\" />\n    <\/linearGradient>\n\n    <!-- Soft Top Glass Dome Ambient Sheen -->\n    <radialGradient id=\"crew-prism-sheen\" cx=\"256\" cy=\"20\" r=\"238\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#FFF5F8\" stop-opacity=\"0.09\" />\n      <stop offset=\"52%\" stop-color=\"#FFF5F8\" stop-opacity=\"0.02\" />\n      <stop offset=\"100%\" stop-color=\"#FFF5F8\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <!-- Restrained Internal Rose-Quartz Caustics -->\n    <radialGradient id=\"crew-prism-caustic-top\" cx=\"250\" cy=\"126\" r=\"228\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#E8789B\" stop-opacity=\"0.18\" />\n      <stop offset=\"54%\" stop-color=\"#CC4577\" stop-opacity=\"0.05\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <radialGradient id=\"crew-prism-caustic-bot\" cx=\"272\" cy=\"390\" r=\"230\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#7A2246\" stop-opacity=\"0.28\" />\n      <stop offset=\"55%\" stop-color=\"#4A172D\" stop-opacity=\"0.09\" />\n      <stop offset=\"100%\" stop-color=\"#4A172D\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <!-- Kumo Specular Bezel Rim -->\n    <linearGradient id=\"crew-prism-rim\" x1=\"256\" y1=\"16\" x2=\"256\" y2=\"496\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.24\" />\n      <stop offset=\"30%\" stop-color=\"#F5A6BE\" stop-opacity=\"0.24\" />\n      <stop offset=\"72%\" stop-color=\"#CC4577\" stop-opacity=\"0.16\" />\n      <stop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.06\" />\n    <\/linearGradient>\n\n    <!-- Facet 1 (Top-Right Crown): Blush Pearl -> Soft Rose -> Signature Rose -->\n    <linearGradient id=\"crew-prism-f1\" x1=\"236\" y1=\"98\" x2=\"378\" y2=\"202\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#FBE0EA\" />\n      <stop offset=\"48%\" stop-color=\"#F5A6BE\" />\n      <stop offset=\"100%\" stop-color=\"#E8789B\" />\n    <\/linearGradient>\n\n    <!-- Facet 2 (Upper-Left Bevel Fold): Soft Rose -> Signature Rose -> Editorial Rose -->\n    <linearGradient id=\"crew-prism-f2\" x1=\"236\" y1=\"98\" x2=\"122\" y2=\"214\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F5A6BE\" />\n      <stop offset=\"54%\" stop-color=\"#E8789B\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" />\n    <\/linearGradient>\n\n    <!-- Facet 3 (Central Vertical Spine): Editorial Rose -> Deep Velvet Rose -->\n    <linearGradient id=\"crew-prism-f3\" x1=\"122\" y1=\"180\" x2=\"198\" y2=\"332\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#DC5E8C\" />\n      <stop offset=\"54%\" stop-color=\"#C23E70\" />\n      <stop offset=\"100%\" stop-color=\"#962954\" />\n    <\/linearGradient>\n\n    <!-- Facet 4 (Lower-Left Shadow Fold): Deep Crimson-Plum -->\n    <linearGradient id=\"crew-prism-f4\" x1=\"122\" y1=\"298\" x2=\"246\" y2=\"414\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#962954\" />\n      <stop offset=\"56%\" stop-color=\"#7A2246\" />\n      <stop offset=\"100%\" stop-color=\"#4A172D\" />\n    <\/linearGradient>\n\n    <!-- Facet 5 (Bottom-Right Refracted Wing): Deep Rose -> Signature Rose -> Blush Edge -->\n    <linearGradient id=\"crew-prism-f5\" x1=\"236\" y1=\"414\" x2=\"378\" y2=\"310\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#A62D5B\" />\n      <stop offset=\"52%\" stop-color=\"#DD6390\" />\n      <stop offset=\"100%\" stop-color=\"#F5A6BE\" />\n    <\/linearGradient>\n\n    <!-- Specular Perimeter Edge -->\n    <linearGradient id=\"crew-prism-edge\" x1=\"122\" y1=\"98\" x2=\"378\" y2=\"414\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#FFF5F8\" stop-opacity=\"0.72\" />\n      <stop offset=\"48%\" stop-color=\"#F5A6BE\" stop-opacity=\"0.32\" />\n      <stop offset=\"100%\" stop-color=\"#FBE0EA\" stop-opacity=\"0.52\" />\n    <\/linearGradient>\n\n    <!-- Focal Rose-Quartz Diamond -->\n    <linearGradient id=\"crew-prism-spark-l\" x1=\"270\" y1=\"224\" x2=\"298\" y2=\"288\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#FFF2F7\" />\n      <stop offset=\"55%\" stop-color=\"#F5A6BE\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" />\n    <\/linearGradient>\n\n    <linearGradient id=\"crew-prism-spark-r\" x1=\"298\" y1=\"224\" x2=\"326\" y2=\"288\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F5A6BE\" />\n      <stop offset=\"55%\" stop-color=\"#E8789B\" />\n      <stop offset=\"100%\" stop-color=\"#8C244D\" />\n    <\/linearGradient>\n\n    <clipPath id=\"crew-prism-clip\">\n      <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" />\n    <\/clipPath>\n  <\/defs>\n\n  <!-- Obsidian-Velvet Squircle Container -->\n  <g clip-path=\"url(#crew-prism-clip)\">\n    <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-prism-bg)\" />\n    <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-prism-caustic-top)\" />\n    <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-prism-caustic-bot)\" />\n    <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-prism-sheen)\" />\n  <\/g>\n  <rect x=\"17\" y=\"17\" width=\"478\" height=\"478\" rx=\"115\" stroke=\"url(#crew-prism-rim)\" stroke-width=\"2\" />\n\n  <!-- Soft Sculpted Drop Shadow Under C Prism -->\n  <path\n    d=\"M 382 146 L 240 106 L 126 188 L 126 340 L 240 422 L 382 382 L 352 318 L 250 346 L 202 306 L 202 222 L 250 182 L 352 210 Z\"\n    fill=\"#050307\"\n    fill-opacity=\"0.56\"\n  />\n\n  <!-- 5-Facet Folded Rose-Quartz Architectural C Prism -->\n  <!-- Facet 4: Lower-Left Crimson-Plum Shadow Fold -->\n  <polygon points=\"122,332 236,414 246,338 198,298\" fill=\"url(#crew-prism-f4)\" />\n  <!-- Facet 5: Bottom-Right Refracted Exit Wing -->\n  <polygon points=\"236,414 378,374 348,310 246,338\" fill=\"url(#crew-prism-f5)\" />\n  <!-- Facet 3: Central Vertical Rose Spine -->\n  <polygon points=\"122,180 198,214 198,298 122,332\" fill=\"url(#crew-prism-f3)\" />\n  <!-- Facet 2: Upper-Left Signature Rose Fold -->\n  <polygon points=\"236,98 246,174 198,214 122,180\" fill=\"url(#crew-prism-f2)\" />\n  <!-- Facet 1: Top-Right Blush Pearl Crown Wing -->\n  <polygon points=\"236,98 378,138 348,202 246,174\" fill=\"url(#crew-prism-f1)\" />\n\n  <!-- Subtle Specular Plane Glints -->\n  <polygon points=\"236,98 314,120 246,174\" fill=\"#FFF5F8\" fill-opacity=\"0.24\" />\n  <polygon points=\"122,180 198,214 122,260\" fill=\"#FFF5F8\" fill-opacity=\"0.12\" />\n  <polygon points=\"246,338 348,310 378,374\" fill=\"#FFF5F8\" fill-opacity=\"0.14\" />\n\n  <!-- Crisp Specular Fold Creases -->\n  <g stroke=\"#FFF2F7\" stroke-linecap=\"round\" stroke-width=\"2\">\n    <line x1=\"236\" y1=\"98\" x2=\"246\" y2=\"174\" stroke-opacity=\"0.72\" />\n    <line x1=\"122\" y1=\"180\" x2=\"198\" y2=\"214\" stroke-opacity=\"0.50\" />\n    <line x1=\"122\" y1=\"332\" x2=\"198\" y2=\"298\" stroke-opacity=\"0.34\" />\n    <line x1=\"236\" y1=\"414\" x2=\"246\" y2=\"338\" stroke-opacity=\"0.46\" />\n  <\/g>\n\n  <!-- Sculpted Outer & Inner Specular Edge -->\n  <path\n    d=\"M 378 138 L 236 98 L 122 180 L 122 332 L 236 414 L 378 374 L 348 310 L 246 338 L 198 298 L 198 214 L 246 174 L 348 202 Z\"\n    stroke=\"url(#crew-prism-edge)\"\n    stroke-width=\"2\"\n    stroke-linejoin=\"round\"\n  />\n\n  <!-- Sculpted Rose-Quartz Focal Diamond -->\n  <g>\n    <polygon points=\"298,224 298,288 270,256\" fill=\"url(#crew-prism-spark-l)\" />\n    <polygon points=\"298,224 326,256 298,288\" fill=\"url(#crew-prism-spark-r)\" />\n    <polygon points=\"298,224 326,256 298,256\" fill=\"#FFF5F8\" fill-opacity=\"0.30\" />\n    <polygon points=\"298,224 326,256 298,288 270,256\" stroke=\"#FFF5F8\" stroke-opacity=\"0.55\" stroke-width=\"1.5\" stroke-linejoin=\"round\" />\n  <\/g>\n<\/svg>\n"
+  },
+  "terminal": {
+    "filename": "crew-logo-terminal.svg",
+    "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" width=\"512\" height=\"512\" fill=\"none\">\n  <title>Crew \u2014 Obsidian Rose CLI Badge<\/title>\n  <defs>\n    <!-- Outer Matte Obsidian Chassis -->\n    <linearGradient id=\"crew-term-chassis\" x1=\"48\" y1=\"16\" x2=\"464\" y2=\"496\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#21222B\" />\n      <stop offset=\"48%\" stop-color=\"#14151C\" />\n      <stop offset=\"100%\" stop-color=\"#0B0C10\" />\n    <\/linearGradient>\n\n    <!-- Kumo Hairline Rim -->\n    <linearGradient id=\"crew-term-rim\" x1=\"64\" y1=\"16\" x2=\"448\" y2=\"496\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.16\" />\n      <stop offset=\"46%\" stop-color=\"#E8789B\" stop-opacity=\"0.20\" />\n      <stop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.06\" />\n    <\/linearGradient>\n\n    <!-- Recessed Dark Obsidian Tile (#13141A) -->\n    <linearGradient id=\"crew-term-screen\" x1=\"256\" y1=\"44\" x2=\"256\" y2=\"468\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#13141A\" />\n      <stop offset=\"100%\" stop-color=\"#0C0D12\" />\n    <\/linearGradient>\n\n    <!-- Delicate Soft Rose Cursor Ambient Glow -->\n    <radialGradient id=\"crew-term-cursor-glow\" cx=\"306\" cy=\"222\" r=\"88\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#E8789B\" stop-opacity=\"0.26\" />\n      <stop offset=\"52%\" stop-color=\"#CC4577\" stop-opacity=\"0.07\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <!-- Bold Crisp Ivory Prompt (>_) -->\n    <linearGradient id=\"crew-term-ivory\" x1=\"116\" y1=\"174\" x2=\"262\" y2=\"270\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F4F3F7\" />\n      <stop offset=\"100%\" stop-color=\"#D8D6DF\" />\n    <\/linearGradient>\n\n    <!-- Signature Rose Cursor Block -->\n    <linearGradient id=\"crew-term-cursor\" x1=\"282\" y1=\"176\" x2=\"332\" y2=\"268\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F5A6BE\" />\n      <stop offset=\"48%\" stop-color=\"#E8789B\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" />\n    <\/linearGradient>\n\n    <!-- 3 Synced Parallel Agent Cadence Bars -->\n    <!-- Bar 1: Crisp Ivory -->\n    <linearGradient id=\"crew-term-bar1\" x1=\"114\" y1=\"321\" x2=\"328\" y2=\"321\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#D8D6DF\" />\n      <stop offset=\"100%\" stop-color=\"#F4F3F7\" />\n    <\/linearGradient>\n\n    <!-- Bar 2: Signature Rose -->\n    <linearGradient id=\"crew-term-bar2\" x1=\"114\" y1=\"357\" x2=\"360\" y2=\"357\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#CC4577\" />\n      <stop offset=\"55%\" stop-color=\"#E8789B\" />\n      <stop offset=\"100%\" stop-color=\"#F5A6BE\" />\n    <\/linearGradient>\n\n    <!-- Bar 3: Muted Plum-Rose -->\n    <linearGradient id=\"crew-term-bar3\" x1=\"114\" y1=\"393\" x2=\"362\" y2=\"393\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#6B2D47\" />\n      <stop offset=\"58%\" stop-color=\"#9B4A6A\" />\n      <stop offset=\"100%\" stop-color=\"#B96586\" />\n    <\/linearGradient>\n\n    <clipPath id=\"crew-term-screen-clip\">\n      <rect x=\"44\" y=\"44\" width=\"424\" height=\"424\" rx=\"88\" />\n    <\/clipPath>\n  <\/defs>\n\n  <!-- Outer Matte Obsidian Squircle Chassis -->\n  <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-term-chassis)\" />\n  <rect x=\"16.75\" y=\"16.75\" width=\"478.5\" height=\"478.5\" rx=\"115.25\" stroke=\"url(#crew-term-rim)\" stroke-width=\"1.5\" />\n\n  <!-- Recessed Dark Obsidian Tile (#13141A) -->\n  <g clip-path=\"url(#crew-term-screen-clip)\">\n    <rect x=\"44\" y=\"44\" width=\"424\" height=\"424\" rx=\"88\" fill=\"url(#crew-term-screen)\" />\n    <circle cx=\"306\" cy=\"222\" r=\"88\" fill=\"url(#crew-term-cursor-glow)\" />\n\n    <!-- Minimal Muted Hairline Titlebar Chrome -->\n    <rect x=\"44\" y=\"44\" width=\"424\" height=\"82\" fill=\"#FFFFFF\" fill-opacity=\"0.025\" />\n    <line x1=\"44\" y1=\"126\" x2=\"468\" y2=\"126\" stroke=\"#FFFFFF\" stroke-opacity=\"0.075\" stroke-width=\"1.5\" />\n  <\/g>\n  <rect x=\"44.75\" y=\"44.75\" width=\"422.5\" height=\"422.5\" rx=\"87.25\" stroke=\"#FFFFFF\" stroke-opacity=\"0.09\" stroke-width=\"1.5\" />\n\n  <!-- Minimal Muted Titlebar Indicators -->\n  <circle cx=\"118\" cy=\"91\" r=\"8.5\" fill=\"#FFFFFF\" fill-opacity=\"0.16\" />\n  <circle cx=\"146\" cy=\"91\" r=\"8.5\" fill=\"#FFFFFF\" fill-opacity=\"0.16\" />\n  <circle cx=\"174\" cy=\"91\" r=\"8.5\" fill=\"#E8789B\" fill-opacity=\"0.88\" />\n\n  <!-- Quiet Rose Status Pill in Titlebar -->\n  <rect x=\"330\" y=\"81\" width=\"68\" height=\"20\" rx=\"10\" fill=\"#E8789B\" fill-opacity=\"0.11\" stroke=\"#E8789B\" stroke-opacity=\"0.30\" stroke-width=\"1.5\" />\n  <circle cx=\"345\" cy=\"91\" r=\"4\" fill=\"#E8789B\" />\n  <rect x=\"355\" y=\"88.75\" width=\"30\" height=\"4.5\" rx=\"2.25\" fill=\"#E8789B\" fill-opacity=\"0.52\" />\n\n  <!-- Bold Crisp Ivory >_ Prompt -->\n  <path\n    d=\"M 118 176 L 180 222 L 118 268\"\n    stroke=\"url(#crew-term-ivory)\"\n    stroke-width=\"26\"\n    stroke-linecap=\"round\"\n    stroke-linejoin=\"round\"\n  />\n  <rect x=\"200\" y=\"248\" width=\"62\" height=\"20\" rx=\"7\" fill=\"url(#crew-term-ivory)\" />\n\n  <!-- Signature Rose Cursor Block -->\n  <rect x=\"282\" y=\"176\" width=\"48\" height=\"92\" rx=\"10\" fill=\"url(#crew-term-cursor)\" />\n  <rect x=\"282.75\" y=\"176.75\" width=\"46.5\" height=\"90.5\" rx=\"9.25\" stroke=\"#FFF5F8\" stroke-opacity=\"0.22\" stroke-width=\"1.5\" />\n\n  <!-- Three Synced Parallel Agent Cadence Bars -->\n  <!-- Agent 1: Crisp Ivory -->\n  <rect x=\"114\" y=\"312\" width=\"284\" height=\"18\" rx=\"9\" fill=\"#FFFFFF\" fill-opacity=\"0.06\" />\n  <rect x=\"114\" y=\"312\" width=\"214\" height=\"18\" rx=\"9\" fill=\"url(#crew-term-bar1)\" />\n  <circle cx=\"345\" cy=\"321\" r=\"5\" fill=\"#F4F3F7\" fill-opacity=\"0.85\" />\n\n  <!-- Agent 2: Signature Rose (Parallel Burst) -->\n  <rect x=\"114\" y=\"348\" width=\"284\" height=\"18\" rx=\"9\" fill=\"#FFFFFF\" fill-opacity=\"0.06\" />\n  <rect x=\"114\" y=\"348\" width=\"156\" height=\"18\" rx=\"9\" fill=\"url(#crew-term-bar2)\" />\n  <rect x=\"282\" y=\"348\" width=\"76\" height=\"18\" rx=\"9\" fill=\"url(#crew-term-bar2)\" fill-opacity=\"0.86\" />\n\n  <!-- Agent 3: Muted Plum-Rose -->\n  <rect x=\"114\" y=\"384\" width=\"284\" height=\"18\" rx=\"9\" fill=\"#FFFFFF\" fill-opacity=\"0.06\" />\n  <rect x=\"114\" y=\"384\" width=\"248\" height=\"18\" rx=\"9\" fill=\"url(#crew-term-bar3)\" />\n<\/svg>\n"
+  },
+  "wordmark": {
+    "filename": "crew-wordmark.svg",
+    "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 160\" width=\"640\" height=\"160\" fill=\"none\">\n  <title>Crew \u2014 Shared AI Workspace Horizontal Wordmark<\/title>\n  <defs>\n    <!-- Primary Mark Gradients -->\n    <linearGradient id=\"crew-wm-bg\" x1=\"44\" y1=\"20\" x2=\"468\" y2=\"492\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#1D1E25\" />\n      <stop offset=\"50%\" stop-color=\"#111217\" />\n      <stop offset=\"100%\" stop-color=\"#0B0C10\" />\n    <\/linearGradient>\n\n    <radialGradient id=\"crew-wm-rose-ambient\" cx=\"378\" cy=\"134\" r=\"276\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#E8789B\" stop-opacity=\"0.14\" />\n      <stop offset=\"52%\" stop-color=\"#CC4577\" stop-opacity=\"0.045\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <radialGradient id=\"crew-wm-velvet-depth\" cx=\"128\" cy=\"404\" r=\"248\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#25111B\" stop-opacity=\"0.50\" />\n      <stop offset=\"60%\" stop-color=\"#25111B\" stop-opacity=\"0.14\" />\n      <stop offset=\"100%\" stop-color=\"#25111B\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <radialGradient id=\"crew-wm-sheen\" cx=\"256\" cy=\"18\" r=\"228\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.065\" />\n      <stop offset=\"55%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.015\" />\n      <stop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <linearGradient id=\"crew-wm-rim\" x1=\"64\" y1=\"16\" x2=\"448\" y2=\"496\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.16\" />\n      <stop offset=\"38%\" stop-color=\"#E8789B\" stop-opacity=\"0.26\" />\n      <stop offset=\"74%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.10\" />\n      <stop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.06\" />\n    <\/linearGradient>\n\n    <linearGradient id=\"crew-wm-upper-rose\" x1=\"364\" y1=\"138\" x2=\"114\" y2=\"250\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F5A6BE\" />\n      <stop offset=\"46%\" stop-color=\"#E8789B\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" />\n    <\/linearGradient>\n\n    <linearGradient id=\"crew-wm-lower-ivory\" x1=\"114\" y1=\"264\" x2=\"364\" y2=\"372\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#D8D6DF\" />\n      <stop offset=\"48%\" stop-color=\"#EAE8F0\" />\n      <stop offset=\"100%\" stop-color=\"#F4F3F7\" />\n    <\/linearGradient>\n\n    <radialGradient id=\"crew-wm-node-halo\" cx=\"374\" cy=\"256\" r=\"56\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#E8789B\" stop-opacity=\"0.26\" />\n      <stop offset=\"56%\" stop-color=\"#CC4577\" stop-opacity=\"0.06\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <linearGradient id=\"crew-wm-node-core\" x1=\"354\" y1=\"234\" x2=\"394\" y2=\"278\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F5A6BE\" />\n      <stop offset=\"52%\" stop-color=\"#E8789B\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" />\n    <\/linearGradient>\n\n    <linearGradient id=\"crew-wm-orbit-arc\" x1=\"324\" y1=\"214\" x2=\"324\" y2=\"298\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F5A6BE\" stop-opacity=\"0.50\" />\n      <stop offset=\"50%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.22\" />\n      <stop offset=\"100%\" stop-color=\"#F4F3F7\" stop-opacity=\"0.46\" />\n    <\/linearGradient>\n\n    <!-- Editorial Ivory Wordmark Ink -->\n    <linearGradient id=\"crew-wm-ink\" x1=\"388\" y1=\"30\" x2=\"388\" y2=\"98\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F4F3F7\" />\n      <stop offset=\"68%\" stop-color=\"#ECEAF2\" />\n      <stop offset=\"100%\" stop-color=\"#D8D6DF\" />\n    <\/linearGradient>\n\n    <clipPath id=\"crew-wm-mark-clip\">\n      <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" />\n    <\/clipPath>\n  <\/defs>\n\n  <!-- Left: Primary Signature Rose + Ivory Split-Arc Mark (120 x 120 at x=40, y=20) -->\n  <g transform=\"translate(40, 20) scale(0.234375)\">\n    <g clip-path=\"url(#crew-wm-mark-clip)\">\n      <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-wm-bg)\" />\n      <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-wm-velvet-depth)\" />\n      <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-wm-rose-ambient)\" />\n      <rect x=\"16\" y=\"16\" width=\"480\" height=\"480\" rx=\"116\" fill=\"url(#crew-wm-sheen)\" />\n      <circle cx=\"258\" cy=\"256\" r=\"125\" stroke=\"#FFFFFF\" stroke-opacity=\"0.05\" stroke-width=\"2\" />\n    <\/g>\n    <rect x=\"17.5\" y=\"17.5\" width=\"477\" height=\"477\" rx=\"114.5\" stroke=\"url(#crew-wm-rim)\" stroke-width=\"3.5\" />\n\n    <path d=\"M 324.97 214.86 A 64 64 0 0 0 324.97 297.14\" stroke=\"url(#crew-wm-orbit-arc)\" stroke-width=\"2.5\" stroke-linecap=\"round\" />\n    <circle cx=\"324.97\" cy=\"214.86\" r=\"8\" fill=\"#F5A6BE\" />\n    <circle cx=\"324.97\" cy=\"297.14\" r=\"8\" fill=\"#E6E4EC\" />\n\n    <path\n      d=\"M 365.90 151.80 A 150 150 0 0 0 108.21 248.00 L 158.32 248.00 A 100 100 0 0 1 329.93 186.53 A 25 25 0 0 0 365.90 151.80 Z\"\n      fill=\"url(#crew-wm-upper-rose)\"\n    />\n    <path\n      d=\"M 108.21 264.00 A 150 150 0 0 0 365.90 360.20 A 25 25 0 0 0 329.93 325.47 A 100 100 0 0 1 158.32 264.00 Z\"\n      fill=\"url(#crew-wm-lower-ivory)\"\n    />\n\n    <circle cx=\"374\" cy=\"256\" r=\"56\" fill=\"url(#crew-wm-node-halo)\" />\n    <circle cx=\"374\" cy=\"256\" r=\"34\" stroke=\"#E8789B\" stroke-opacity=\"0.32\" stroke-width=\"2.5\" />\n    <circle cx=\"374\" cy=\"256\" r=\"24.5\" fill=\"url(#crew-wm-node-core)\" />\n    <circle cx=\"374\" cy=\"256\" r=\"9.5\" fill=\"#FBE0EA\" fill-opacity=\"0.88\" />\n  <\/g>\n\n  <!-- Right: Optically Kerned Pure-Vector Display Letterforms \"CREW\" (#F4F3F7) -->\n  <g fill=\"url(#crew-wm-ink)\">\n    <!-- C (x=196..254.46, y=30..98) -->\n    <path d=\"M 254.46 40.38 A 34 34 0 1 0 254.46 87.62 L 244.75 78.24 A 20.5 20.5 0 1 1 244.75 49.76 Z\" />\n    <!-- R (x=284..351, y=31..97) -->\n    <path fill-rule=\"evenodd\" d=\"M 284 31 L 328.5 31 A 19.5 19.5 0 0 1 328.5 70 L 324 70 L 351 97 L 333.5 97 L 308 70 L 297.5 70 L 297.5 97 L 284 97 Z M 297.5 43.5 L 327.5 43.5 A 7 7 0 0 1 327.5 57.5 L 297.5 57.5 Z\" />\n    <!-- E (x=373..433, y=31..97) -->\n    <path d=\"M 373 31 L 433 31 L 433 43.5 L 386.5 43.5 L 386.5 57.75 L 426 57.75 L 426 70.25 L 386.5 70.25 L 386.5 84.5 L 433 84.5 L 433 97 L 373 97 Z\" />\n    <!-- W (x=452..574, y=31..97) -->\n    <path d=\"M 452 31 L 466.5 31 L 484.5 79 L 505.5 31 L 520.5 31 L 541.5 79 L 559.5 31 L 574 31 L 549 97 L 534 97 L 513 49 L 492 97 L 477 97 Z\" />\n  <\/g>\n\n  <!-- Subtle Wide-Tracked Subtitle: SHARED AI WORKSPACE + Tiny Rose Separator Dot -->\n  <g>\n    <circle cx=\"200.5\" cy=\"120.5\" r=\"3.5\" fill=\"#E8789B\" />\n    <text\n      x=\"217\"\n      y=\"125\"\n      fill=\"#A1A1AB\"\n      font-family=\"-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif\"\n      font-size=\"13.5\"\n      font-weight=\"600\"\n      letter-spacing=\"5.4\"\n    >SHARED AI WORKSPACE<\/text>\n  <\/g>\n<\/svg>\n"
+  },
+  "favicon": {
+    "filename": "favicon.svg",
+    "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\" fill=\"none\">\n  <title>Crew Favicon<\/title>\n  <defs>\n    <!-- High-Contrast Matte Obsidian Squircle -->\n    <linearGradient id=\"crew-fav-bg\" x1=\"6\" y1=\"4\" x2=\"58\" y2=\"60\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#1D1E25\" />\n      <stop offset=\"100%\" stop-color=\"#0B0C10\" />\n    <\/linearGradient>\n\n    <!-- Subtle Warm Rose Ambient Tint -->\n    <radialGradient id=\"crew-fav-ambient\" cx=\"47\" cy=\"17\" r=\"34\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#E8789B\" stop-opacity=\"0.16\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" stop-opacity=\"0\" />\n    <\/radialGradient>\n\n    <!-- Crisp Kumo Hairline Rim -->\n    <linearGradient id=\"crew-fav-rim\" x1=\"8\" y1=\"2\" x2=\"56\" y2=\"62\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.18\" />\n      <stop offset=\"45%\" stop-color=\"#E8789B\" stop-opacity=\"0.26\" />\n      <stop offset=\"100%\" stop-color=\"#FFFFFF\" stop-opacity=\"0.07\" />\n    <\/linearGradient>\n\n    <!-- Upper Split-Arc C: Signature Rose -->\n    <linearGradient id=\"crew-fav-upper\" x1=\"46\" y1=\"16\" x2=\"11\" y2=\"31\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F5A6BE\" />\n      <stop offset=\"48%\" stop-color=\"#E8789B\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" />\n    <\/linearGradient>\n\n    <!-- Lower Split-Arc C: Crisp Ivory -->\n    <linearGradient id=\"crew-fav-lower\" x1=\"11\" y1=\"33\" x2=\"46\" y2=\"48\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#D8D6DF\" />\n      <stop offset=\"100%\" stop-color=\"#F4F3F7\" />\n    <\/linearGradient>\n\n    <!-- Signature Rose Focal Dot -->\n    <linearGradient id=\"crew-fav-dot\" x1=\"43\" y1=\"27\" x2=\"52\" y2=\"37\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#F5A6BE\" />\n      <stop offset=\"52%\" stop-color=\"#E8789B\" />\n      <stop offset=\"100%\" stop-color=\"#CC4577\" />\n    <\/linearGradient>\n  <\/defs>\n\n  <!-- Full-Bleed High-Contrast Obsidian Squircle Tuned for 16px-32px Tabs -->\n  <rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"15\" fill=\"url(#crew-fav-bg)\" />\n  <rect x=\"2\" y=\"2\" width=\"60\" height=\"60\" rx=\"15\" fill=\"url(#crew-fav-ambient)\" />\n  <rect x=\"2.75\" y=\"2.75\" width=\"58.5\" height=\"58.5\" rx=\"14.25\" stroke=\"url(#crew-fav-rim)\" stroke-width=\"1.5\" />\n\n  <!-- Simplified High-Contrast Split-Arc C (8px Bold Wall Thickness) -->\n  <path\n    d=\"M 45.75 17.76 A 20.5 20.5 0 0 0 10.55 30.60 L 18.58 30.60 A 12.5 12.5 0 0 1 39.99 23.32 A 4 4 0 0 0 45.75 17.76 Z\"\n    fill=\"url(#crew-fav-upper)\"\n  />\n  <path\n    d=\"M 10.55 33.40 A 20.5 20.5 0 0 0 45.75 46.24 A 4 4 0 0 0 39.99 40.68 A 12.5 12.5 0 0 1 18.58 33.40 Z\"\n    fill=\"url(#crew-fav-lower)\"\n  />\n\n  <!-- Signature Rose Focal Dot at C Opening -->\n  <circle cx=\"47.5\" cy=\"32\" r=\"4.8\" fill=\"url(#crew-fav-dot)\" />\n<\/svg>\n"
+  }
+};
+
+    const LOGO_STYLES = [
+      {
+        key: 'mark',
+        num: 'Style 01 · Primary',
+        name: 'Editorial Split-Arc Rose Mark',
+        summary: 'Matte obsidian squircle (rx=116) with 1.5px Kumo hairline rim framing a dual-tone Signature Rose + Crisp Ivory split-arc C, luminous rose focal node, and two quiet orbiting hairline crew dots.'
+      },
+      {
+        key: 'minimal',
+        num: 'Style 02 · Swiss Editorial',
+        name: 'Swiss Editorial Monogram',
+        summary: 'Matte obsidian plinth with subtle inner architectural hairline frame, uniform-stroke crisp ivory geometric C, precision graphite-ivory cursor chevron (>), and single Signature Rose status dot.'
+      },
+      {
+        key: 'worktree',
+        num: 'Style 03 · Architecture',
+        name: 'Editorial Git Worktree Convergence',
+        summary: 'Subtle architectural blueprint ticks on matte obsidian with a smooth monotonic Bézier ivory mainline C trunk and an isolated Signature Rose worktree branch converging cleanly onto commit nodes.'
+      },
+      {
+        key: 'prism',
+        num: 'Style 04 · macOS Sequoia',
+        name: 'Rose-Quartz Architectural Facet',
+        summary: 'Obsidian-velvet squircle housing a sculpted 5-facet folded crystalline C prism in Blush Pearl, Signature Rose, and Deep Crimson-Plum with crisp specular fold creases and focal rose-quartz diamond.'
+      },
+      {
+        key: 'terminal',
+        num: 'Style 05 · Developer CLI',
+        name: 'Obsidian Rose CLI Badge',
+        summary: 'Recessed dark obsidian tile (#13141A) with minimal muted hairline titlebar chrome, bold crisp ivory >_ prompt, Signature Rose cursor block, and three synced ivory, rose, and plum-rose cadence bars.'
+      }
+    ];
+
+    const COLOR_TOKENS = [
+      { name: 'Obsidian Canvas', hex: '#0E0F13', token: '--bg-canvas (dark)', oklch: 'oklch(0.145 0.004 285)' },
+      { name: 'Obsidian Surface', hex: '#16171C', token: '--bg-surface (dark)', oklch: 'oklch(0.18 0.005 285)' },
+      { name: 'Elevated Obsidian', hex: '#1E2027', token: '--bg-elevated (dark)', oklch: 'oklch(0.215 0.006 285)' },
+      { name: 'Warm Paper Canvas', hex: '#F6F4EF', token: '--bg-canvas (light)', oklch: 'oklch(0.96 0.008 82)' },
+      { name: 'Pure Elevated Paper', hex: '#FFFFFF', token: '--bg-elevated (light)', oklch: 'sRGB #FFFFFF' },
+      { name: 'Editorial Dark Ink', hex: '#23232A', token: '--ink (light)', oklch: 'oklch(0.21 0.008 285)' },
+      { name: 'Crisp Ivory Ink', hex: '#F4F3F7', token: '--ink (dark) / Mark Ivory', oklch: 'oklch(0.95 0.004 285)' },
+      { name: 'Cool Graphite', hex: '#A1A1AB', token: '--ink-muted (dark)', oklch: 'oklch(0.68 0.008 285)' },
+      { name: 'Signature Rose', hex: '#E8789B', token: '--accent (dark)', oklch: 'oklch(0.74 0.14 354)' },
+      { name: 'Soft Rose Highlight', hex: '#F5A6BE', token: '--accent-hover (dark)', oklch: 'oklch(0.79 0.14 354)' },
+      { name: 'Editorial Rose Solid', hex: '#CC4577', token: '--accent-solid (dark)', oklch: 'oklch(0.59 0.17 354)' },
+      { name: 'Deep Editorial Rose', hex: '#B53160', token: '--accent (light)', oklch: 'oklch(0.51 0.17 358)' }
+    ];
+
+    let instanceCounter = 0;
+
+    function scopeSvg(rawSvg, widthPx, heightPx) {
+      instanceCounter += 1;
+      const suffix = '_i' + instanceCounter;
+      const cleaned = rawSvg.replace(/^<\?xml[^>]*\?>\s*/i, '');
+      const ids = [];
+      cleaned.replace(/\bid="([^"]+)"/g, (_, idVal) => {
+        ids.push(idVal);
+        return '';
+      });
+      let scoped = cleaned;
+      for (const oldId of ids) {
+        const escaped = oldId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        scoped = scoped
+          .replace(new RegExp('id="' + escaped + '"', 'g'), 'id="' + oldId + suffix + '"')
+          .replace(new RegExp('url\\(#' + escaped + '\\)', 'g'), 'url(#' + oldId + suffix + ')');
+      }
+      if (widthPx !== undefined) {
+        const h = heightPx !== undefined ? heightPx : widthPx;
+        scoped = scoped
+          .replace(/width="[^"]*"/, 'width="' + widthPx + '"')
+          .replace(/height="[^"]*"/, 'height="' + h + '"');
+      }
+      return scoped;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toast-text');
+      txt.textContent = message;
+      el.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2200);
+    }
+
+    async function copyText(text, label) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          throw new Error('fallback');
+        }
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      showToast(label);
+    }
+
+    function downloadSvg(key) {
+      const asset = SVG_ASSETS[key];
+      if (!asset) return;
+      const blob = new Blob([asset.svg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = asset.filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Downloaded ' + asset.filename);
+    }
+
+    // Populate topbar mark
+    document.getElementById('topbar-mark').innerHTML = scopeSvg(SVG_ASSETS.mark.svg, 32, 32);
+
+    // Populate 5 Style Cards
+    const stylesGrid = document.getElementById('styles-grid');
+    for (const style of LOGO_STYLES) {
+      const asset = SVG_ASSETS[style.key];
+      const card = document.createElement('article');
+      card.className = 'style-card';
+      card.innerHTML = `
+        <div class="style-card-head">
+          <div>
+            <span class="style-badge">${style.num}</span>
+            <h3 class="style-name">${style.name}</h3>
+          </div>
+          <span class="style-file mono">${asset.filename}</span>
+        </div>
+        <p class="style-summary">${style.summary}</p>
+        <div class="dual-well">
+          <div class="well well-dark">
+            <span class="well-label">Dark</span>
+            ${scopeSvg(asset.svg, 132, 132)}
+          </div>
+          <div class="well well-light">
+            <span class="well-label">Light</span>
+            ${scopeSvg(asset.svg, 132, 132)}
+          </div>
+        </div>
+        <div class="mini-scales">
+          ${[64, 32, 24, 16].map(sz => `
+            <div class="mini-scale-item">
+              ${scopeSvg(asset.svg, sz, sz)}
+              <span class="mini-scale-label mono">${sz}px</span>
+            </div>
+          `).join('')}
+          <button type="button" class="btn" data-inspect="${style.key}" style="padding:6px 10px;font-size:11.5px;">
+            Inspect 512px
+          </button>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary btn-grow" data-copy="${style.key}">Copy SVG</button>
+          <button type="button" class="btn btn-grow" data-download="${style.key}">Download .svg</button>
+        </div>
+      `;
+      stylesGrid.appendChild(card);
+    }
+
+    // Scale Inspector (512 / 128 / 64 / 32 / 16px)
+    let activeScaleVariant = 'mark';
+    let activeStageBg = 'dark';
+
+    const tabLabels = {
+      mark: 'Split-Arc Mark',
+      minimal: 'Swiss Minimal',
+      worktree: 'Worktree',
+      prism: 'Rose Prism',
+      terminal: 'CLI Badge'
+    };
+
+    function renderScaleInspector() {
+      const tabsEl = document.getElementById('scale-variant-tabs');
+      tabsEl.innerHTML = LOGO_STYLES.map(s => `
+        <button
+          type="button"
+          class="seg-btn ${s.key === activeScaleVariant ? 'is-active' : ''}"
+          data-scale-variant="${s.key}"
+          role="tab"
+          aria-selected="${s.key === activeScaleVariant}"
+        >${tabLabels[s.key]}</button>
+      `).join('');
+
+      const stage = document.getElementById('scale-stage');
+      stage.className = 'scale-stage is-' + activeStageBg;
+      const svg = SVG_ASSETS[activeScaleVariant].svg;
+      const sizes = [512, 128, 64, 32, 16];
+      stage.innerHTML = sizes.map(sz => `
+        <div class="scale-col">
+          ${scopeSvg(svg, sz, sz)}
+          <span class="scale-col-tag mono">${sz}×${sz}px</span>
+        </div>
+      `).join('');
+    }
+
+    // All-5 Matrix Table
+    const matrixBody = document.getElementById('matrix-body');
+    for (const style of LOGO_STYLES) {
+      const asset = SVG_ASSETS[style.key];
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <div style="font-weight:600;font-size:13.5px;">${style.name}</div>
+          <div class="mono" style="font-size:11.5px;color:var(--ink-muted);">${asset.filename}</div>
+        </td>
+        ${[128, 64, 32, 16].map(sz => `
+          <td><span class="matrix-cell-svg">${scopeSvg(asset.svg, sz, sz)}</span></td>
+        `).join('')}
+        <td>
+          <div style="display:inline-flex;gap:6px;">
+            <button type="button" class="btn" data-copy="${style.key}" style="padding:5px 10px;font-size:11.5px;">Copy</button>
+            <button type="button" class="btn" data-download="${style.key}" style="padding:5px 10px;font-size:11.5px;">.svg</button>
+          </div>
+        </td>
+      `;
+      matrixBody.appendChild(tr);
+    }
+
+    renderScaleInspector();
+
+    // Wordmark & Favicon previews
+    document.getElementById('wordmark-preview').innerHTML = scopeSvg(SVG_ASSETS.wordmark.svg, 640, 160);
+    document.getElementById('favicon-sizes').innerHTML = [64, 32, 24, 16].map(sz => `
+      <div class="mini-scale-item">
+        ${scopeSvg(SVG_ASSETS.favicon.svg, sz, sz)}
+        <span class="mini-scale-label mono">${sz}px</span>
+      </div>
+    `).join('');
+    document.getElementById('tab-fav-dark').innerHTML = scopeSvg(SVG_ASSETS.favicon.svg, 16, 16);
+    document.getElementById('tab-fav-light').innerHTML = scopeSvg(SVG_ASSETS.favicon.svg, 16, 16);
+
+    // Swatches
+    const swatchesGrid = document.getElementById('swatches-grid');
+    for (const c of COLOR_TOKENS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'swatch-card';
+      btn.setAttribute('data-copy-hex', c.hex);
+      btn.innerHTML = `
+        <div class="swatch-chip" style="background:${c.hex}"></div>
+        <div class="swatch-body">
+          <div class="swatch-name">${c.name}</div>
+          <div class="swatch-hex mono">${c.hex}</div>
+          <div class="swatch-token mono">${c.token}</div>
+          <div class="swatch-token mono" style="opacity:0.75;">${c.oklch}</div>
+        </div>
+      `;
+      swatchesGrid.appendChild(btn);
+    }
+
+    // Delegated Click Handlers
+    document.addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        const key = copyBtn.getAttribute('data-copy');
+        const asset = SVG_ASSETS[key];
+        if (asset) copyText(asset.svg, 'Copied ' + asset.filename + ' XML');
+        return;
+      }
+
+      const dlBtn = e.target.closest('[data-download]');
+      if (dlBtn) {
+        downloadSvg(dlBtn.getAttribute('data-download'));
+        return;
+      }
+
+      const inspectBtn = e.target.closest('[data-inspect]');
+      if (inspectBtn) {
+        activeScaleVariant = inspectBtn.getAttribute('data-inspect');
+        renderScaleInspector();
+        document.getElementById('scales').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      const tabBtn = e.target.closest('[data-scale-variant]');
+      if (tabBtn) {
+        activeScaleVariant = tabBtn.getAttribute('data-scale-variant');
+        renderScaleInspector();
+        return;
+      }
+
+      const stageBtn = e.target.closest('[data-stage-bg]');
+      if (stageBtn) {
+        activeStageBg = stageBtn.getAttribute('data-stage-bg');
+        document.querySelectorAll('[data-stage-bg]').forEach(b => {
+          b.classList.toggle('is-active', b.getAttribute('data-stage-bg') === activeStageBg);
+        });
+        renderScaleInspector();
+        return;
+      }
+
+      const hexBtn = e.target.closest('[data-copy-hex]');
+      if (hexBtn) {
+        const hex = hexBtn.getAttribute('data-copy-hex');
+        copyText(hex, 'Copied color ' + hex);
+      }
+    });
+
+    // Page Theme Toggle
+    document.getElementById('page-theme-toggle').addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      document.getElementById('page-theme-label').textContent = next === 'dark' ? 'Dark Obsidian' : 'Warm Paper Light';
+    });
+  </script>
+</body>
+</html>

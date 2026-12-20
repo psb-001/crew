@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Crew — Rose-Quartz Architectural Facet</title>
+  <defs>
+    <!-- Obsidian-Velvet Squircle Backdrop -->
+    <linearGradient id="crew-prism-bg" x1="48" y1="16" x2="464" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B24" />
+      <stop offset="48%" stop-color="#121017" />
+      <stop offset="100%" stop-color="#0A090E" />
+    </linearGradient>
+
+    <!-- Soft Top Glass Dome Ambient Sheen -->
+    <radialGradient id="crew-prism-sheen" cx="256" cy="20" r="238" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5F8" stop-opacity="0.09" />
+      <stop offset="52%" stop-color="#FFF5F8" stop-opacity="0.02" />
+      <stop offset="100%" stop-color="#FFF5F8" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Restrained Internal Rose-Quartz Caustics -->
+    <radialGradient id="crew-prism-caustic-top" cx="250" cy="126" r="228" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8789B" stop-opacity="0.18" />
+      <stop offset="54%" stop-color="#CC4577" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#CC4577" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="crew-prism-caustic-bot" cx="272" cy="390" r="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7A2246" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#4A172D" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#4A172D" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Kumo Specular Bezel Rim -->
+    <linearGradient id="crew-prism-rim" x1="256" y1="16" x2="256" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
+      <stop offset="30%" stop-color="#F5A6BE" stop-opacity="0.24" />
+      <stop offset="72%" stop-color="#CC4577" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+    </linearGradient>
+
+    <!-- Facet 1 (Top-Right Crown): Blush Pearl -> Soft Rose -> Signature Rose -->
+    <linearGradient id="crew-prism-f1" x1="236" y1="98" x2="378" y2="202" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBE0EA" />
+      <stop offset="48%" stop-color="#F5A6BE" />
+      <stop offset="100%" stop-color="#E8789B" />
+    </linearGradient>
+
+    <!-- Facet 2 (Upper-Left Bevel Fold): Soft Rose -> Signature Rose -> Editorial Rose -->
+    <linearGradient id="crew-prism-f2" x1="236" y1="98" x2="122" y2="214" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5A6BE" />
+      <stop offset="54%" stop-color="#E8789B" />
+      <stop offset="100%" stop-color="#CC4577" />
+    </linearGradient>
+
+    <!-- Facet 3 (Central Vertical Spine): Editorial Rose -> Deep Velvet Rose -->
+    <linearGradient id="crew-prism-f3" x1="122" y1="180" x2="198" y2="332" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DC5E8C" />
+      <stop offset="54%" stop-color="#C23E70" />
+      <stop offset="100%" stop-color="#962954" />
+    </linearGradient>
+
+    <!-- Facet 4 (Lower-Left Shadow Fold): Deep Crimson-Plum -->
+    <linearGradient id="crew-prism-f4" x1="122" y1="298" x2="246" y2="414" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#962954" />
+      <stop offset="56%" stop-color="#7A2246" />
+      <stop offset="100%" stop-color="#4A172D" />
+    </linearGradient>
+
+    <!-- Facet 5 (Bottom-Right Refracted Wing): Deep Rose -> Signature Rose -> Blush Edge -->
+    <linearGradient id="crew-prism-f5" x1="236" y1="414" x2="378" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A62D5B" />
+      <stop offset="52%" stop-color="#DD6390" />
+      <stop offset="100%" stop-color="#F5A6BE" />
+    </linearGradient>
+
+    <!-- Specular Perimeter Edge -->
+    <linearGradient id="crew-prism-edge" x1="122" y1="98" x2="378" y2="414" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5F8" stop-opacity="0.72" />
+      <stop offset="48%" stop-color="#F5A6BE" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#FBE0EA" stop-opacity="0.52" />
+    </linearGradient>
+
+    <!-- Focal Rose-Quartz Diamond -->
+    <linearGradient id="crew-prism-spark-l" x1="270" y1="224" x2="298" y2="288" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2F7" />
+      <stop offset="55%" stop-color="#F5A6BE" />
+      <stop offset="100%" stop-color="#CC4577" />
+    </linearGradient>
+
+    <linearGradient id="crew-prism-spark-r" x1="298" y1="224" x2="326" y2="288" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5A6BE" />
+      <stop offset="55%" stop-color="#E8789B" />
+      <stop offset="100%" stop-color="#8C244D" />
+    </linearGradient>
+
+    <clipPath id="crew-prism-clip">
+      <rect x="16" y="16" width="480" height="480" rx="116" />
+    </clipPath>
+  </defs>
+
+  <!-- Obsidian-Velvet Squircle Container -->
+  <g clip-path="url(#crew-prism-clip)">
+    <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-prism-bg)" />
+    <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-prism-caustic-top)" />
+    <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-prism-caustic-bot)" />
+    <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-prism-sheen)" />
+  </g>
+  <rect x="17" y="17" width="478" height="478" rx="115" stroke="url(#crew-prism-rim)" stroke-width="2" />
+
+  <!-- Soft Sculpted Drop Shadow Under C Prism -->
+  <path
+    d="M 382 146 L 240 106 L 126 188 L 126 340 L 240 422 L 382 382 L 352 318 L 250 346 L 202 306 L 202 222 L 250 182 L 352 210 Z"
+    fill="#050307"
+    fill-opacity="0.56"
+  />
+
+  <!-- 5-Facet Folded Rose-Quartz Architectural C Prism -->
+  <!-- Facet 4: Lower-Left Crimson-Plum Shadow Fold -->
+  <polygon points="122,332 236,414 246,338 198,298" fill="url(#crew-prism-f4)" />
+  <!-- Facet 5: Bottom-Right Refracted Exit Wing -->
+  <polygon points="236,414 378,374 348,310 246,338" fill="url(#crew-prism-f5)" />
+  <!-- Facet 3: Central Vertical Rose Spine -->
+  <polygon points="122,180 198,214 198,298 122,332" fill="url(#crew-prism-f3)" />
+  <!-- Facet 2: Upper-Left Signature Rose Fold -->
+  <polygon points="236,98 246,174 198,214 122,180" fill="url(#crew-prism-f2)" />
+  <!-- Facet 1: Top-Right Blush Pearl Crown Wing -->
+  <polygon points="236,98 378,138 348,202 246,174" fill="url(#crew-prism-f1)" />
+
+  <!-- Subtle Specular Plane Glints -->
+  <polygon points="236,98 314,120 246,174" fill="#FFF5F8" fill-opacity="0.24" />
+  <polygon points="122,180 198,214 122,260" fill="#FFF5F8" fill-opacity="0.12" />
+  <polygon points="246,338 348,310 378,374" fill="#FFF5F8" fill-opacity="0.14" />
+
+  <!-- Crisp Specular Fold Creases -->
+  <g stroke="#FFF2F7" stroke-linecap="round" stroke-width="2">
+    <line x1="236" y1="98" x2="246" y2="174" stroke-opacity="0.72" />
+    <line x1="122" y1="180" x2="198" y2="214" stroke-opacity="0.50" />
+    <line x1="122" y1="332" x2="198" y2="298" stroke-opacity="0.34" />
+    <line x1="236" y1="414" x2="246" y2="338" stroke-opacity="0.46" />
+  </g>
+
+  <!-- Sculpted Outer & Inner Specular Edge -->
+  <path
+    d="M 378 138 L 236 98 L 122 180 L 122 332 L 236 414 L 378 374 L 348 310 L 246 338 L 198 298 L 198 214 L 246 174 L 348 202 Z"
+    stroke="url(#crew-prism-edge)"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+
+  <!-- Sculpted Rose-Quartz Focal Diamond -->
+  <g>
+    <polygon points="298,224 298,288 270,256" fill="url(#crew-prism-spark-l)" />
+    <polygon points="298,224 326,256 298,288" fill="url(#crew-prism-spark-r)" />
+    <polygon points="298,224 326,256 298,256" fill="#FFF5F8" fill-opacity="0.30" />
+    <polygon points="298,224 326,256 298,288 270,256" stroke="#FFF5F8" stroke-opacity="0.55" stroke-width="1.5" stroke-linejoin="round" />
+  </g>
+</svg>

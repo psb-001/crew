@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" fill="none">
+  <title>Crew — Shared AI Workspace Horizontal Wordmark</title>
+  <defs>
+    <!-- Primary Mark Gradients -->
+    <linearGradient id="crew-wm-bg" x1="44" y1="20" x2="468" y2="492" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D1E25" />
+      <stop offset="50%" stop-color="#111217" />
+      <stop offset="100%" stop-color="#0B0C10" />
+    </linearGradient>
+
+    <radialGradient id="crew-wm-rose-ambient" cx="378" cy="134" r="276" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8789B" stop-opacity="0.14" />
+      <stop offset="52%" stop-color="#CC4577" stop-opacity="0.045" />
+      <stop offset="100%" stop-color="#CC4577" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="crew-wm-velvet-depth" cx="128" cy="404" r="248" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#25111B" stop-opacity="0.50" />
+      <stop offset="60%" stop-color="#25111B" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#25111B" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="crew-wm-sheen" cx="256" cy="18" r="228" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.065" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.015" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="crew-wm-rim" x1="64" y1="16" x2="448" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16" />
+      <stop offset="38%" stop-color="#E8789B" stop-opacity="0.26" />
+      <stop offset="74%" stop-color="#FFFFFF" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+    </linearGradient>
+
+    <linearGradient id="crew-wm-upper-rose" x1="364" y1="138" x2="114" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5A6BE" />
+      <stop offset="46%" stop-color="#E8789B" />
+      <stop offset="100%" stop-color="#CC4577" />
+    </linearGradient>
+
+    <linearGradient id="crew-wm-lower-ivory" x1="114" y1="264" x2="364" y2="372" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8D6DF" />
+      <stop offset="48%" stop-color="#EAE8F0" />
+      <stop offset="100%" stop-color="#F4F3F7" />
+    </linearGradient>
+
+    <radialGradient id="crew-wm-node-halo" cx="374" cy="256" r="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8789B" stop-opacity="0.26" />
+      <stop offset="56%" stop-color="#CC4577" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#CC4577" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="crew-wm-node-core" x1="354" y1="234" x2="394" y2="278" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5A6BE" />
+      <stop offset="52%" stop-color="#E8789B" />
+      <stop offset="100%" stop-color="#CC4577" />
+    </linearGradient>
+
+    <linearGradient id="crew-wm-orbit-arc" x1="324" y1="214" x2="324" y2="298" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5A6BE" stop-opacity="0.50" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#F4F3F7" stop-opacity="0.46" />
+    </linearGradient>
+
+    <!-- Editorial Ivory Wordmark Ink -->
+    <linearGradient id="crew-wm-ink" x1="388" y1="30" x2="388" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4F3F7" />
+      <stop offset="68%" stop-color="#ECEAF2" />
+      <stop offset="100%" stop-color="#D8D6DF" />
+    </linearGradient>
+
+    <clipPath id="crew-wm-mark-clip">
+      <rect x="16" y="16" width="480" height="480" rx="116" />
+    </clipPath>
+  </defs>
+
+  <!-- Left: Primary Signature Rose + Ivory Split-Arc Mark (120 x 120 at x=40, y=20) -->
+  <g transform="translate(40, 20) scale(0.234375)">
+    <g clip-path="url(#crew-wm-mark-clip)">
+      <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-wm-bg)" />
+      <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-wm-velvet-depth)" />
+      <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-wm-rose-ambient)" />
+      <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-wm-sheen)" />
+      <circle cx="258" cy="256" r="125" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="2" />
+    </g>
+    <rect x="17.5" y="17.5" width="477" height="477" rx="114.5" stroke="url(#crew-wm-rim)" stroke-width="3.5" />
+
+    <path d="M 324.97 214.86 A 64 64 0 0 0 324.97 297.14" stroke="url(#crew-wm-orbit-arc)" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="324.97" cy="214.86" r="8" fill="#F5A6BE" />
+    <circle cx="324.97" cy="297.14" r="8" fill="#E6E4EC" />
+
+    <path
+      d="M 365.90 151.80 A 150 150 0 0 0 108.21 248.00 L 158.32 248.00 A 100 100 0 0 1 329.93 186.53 A 25 25 0 0 0 365.90 151.80 Z"
+      fill="url(#crew-wm-upper-rose)"
+    />
+    <path
+      d="M 108.21 264.00 A 150 150 0 0 0 365.90 360.20 A 25 25 0 0 0 329.93 325.47 A 100 100 0 0 1 158.32 264.00 Z"
+      fill="url(#crew-wm-lower-ivory)"
+    />
+
+    <circle cx="374" cy="256" r="56" fill="url(#crew-wm-node-halo)" />
+    <circle cx="374" cy="256" r="34" stroke="#E8789B" stroke-opacity="0.32" stroke-width="2.5" />
+    <circle cx="374" cy="256" r="24.5" fill="url(#crew-wm-node-core)" />
+    <circle cx="374" cy="256" r="9.5" fill="#FBE0EA" fill-opacity="0.88" />
+  </g>
+
+  <!-- Right: Optically Kerned Pure-Vector Display Letterforms "CREW" (#F4F3F7) -->
+  <g fill="url(#crew-wm-ink)">
+    <!-- C (x=196..254.46, y=30..98) -->
+    <path d="M 254.46 40.38 A 34 34 0 1 0 254.46 87.62 L 244.75 78.24 A 20.5 20.5 0 1 1 244.75 49.76 Z" />
+    <!-- R (x=284..351, y=31..97) -->
+    <path fill-rule="evenodd" d="M 284 31 L 328.5 31 A 19.5 19.5 0 0 1 328.5 70 L 324 70 L 351 97 L 333.5 97 L 308 70 L 297.5 70 L 297.5 97 L 284 97 Z M 297.5 43.5 L 327.5 43.5 A 7 7 0 0 1 327.5 57.5 L 297.5 57.5 Z" />
+    <!-- E (x=373..433, y=31..97) -->
+    <path d="M 373 31 L 433 31 L 433 43.5 L 386.5 43.5 L 386.5 57.75 L 426 57.75 L 426 70.25 L 386.5 70.25 L 386.5 84.5 L 433 84.5 L 433 97 L 373 97 Z" />
+    <!-- W (x=452..574, y=31..97) -->
+    <path d="M 452 31 L 466.5 31 L 484.5 79 L 505.5 31 L 520.5 31 L 541.5 79 L 559.5 31 L 574 31 L 549 97 L 534 97 L 513 49 L 492 97 L 477 97 Z" />
+  </g>
+
+  <!-- Subtle Wide-Tracked Subtitle: SHARED AI WORKSPACE + Tiny Rose Separator Dot -->
+  <g>
+    <circle cx="200.5" cy="120.5" r="3.5" fill="#E8789B" />
+    <text
+      x="217"
+      y="125"
+      fill="#A1A1AB"
+      font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif"
+      font-size="13.5"
+      font-weight="600"
+      letter-spacing="5.4"
+    >SHARED AI WORKSPACE</text>
+  </g>
+</svg>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Crew — Editorial Git Worktree Convergence</title>
+  <defs>
+    <!-- Matte Obsidian Blueprint Surface -->
+    <linearGradient id="crew-wt-bg" x1="48" y1="20" x2="464" y2="492" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D1E25" />
+      <stop offset="52%" stop-color="#111217" />
+      <stop offset="100%" stop-color="#0B0C10" />
+    </linearGradient>
+
+    <!-- Restrained Upper-Right Rose Ambient Wash -->
+    <radialGradient id="crew-wt-rose-wash" cx="358" cy="158" r="244" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8789B" stop-opacity="0.12" />
+      <stop offset="54%" stop-color="#CC4577" stop-opacity="0.035" />
+      <stop offset="100%" stop-color="#CC4577" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Kumo Hairline Rim -->
+    <linearGradient id="crew-wt-rim" x1="48" y1="16" x2="464" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
+      <stop offset="40%" stop-color="#E8789B" stop-opacity="0.22" />
+      <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05" />
+    </linearGradient>
+
+    <!-- Mainline C Trunk (Crisp Ivory) -->
+    <linearGradient id="crew-wt-trunk" x1="120" y1="118" x2="358" y2="394" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4F3F7" />
+      <stop offset="56%" stop-color="#E4E2EB" />
+      <stop offset="100%" stop-color="#CCCAD4" />
+    </linearGradient>
+
+    <!-- Isolated Active Worktree Branch (Signature Rose) -->
+    <linearGradient id="crew-wt-rose-branch" x1="120" y1="256" x2="358" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CC4577" />
+      <stop offset="52%" stop-color="#E8789B" />
+      <stop offset="100%" stop-color="#F5A6BE" />
+    </linearGradient>
+
+    <!-- Quiet Secondary Sync Branch (Cool Graphite) -->
+    <linearGradient id="crew-wt-graphite-branch" x1="120" y1="256" x2="358" y2="352" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B5D6B" />
+      <stop offset="58%" stop-color="#8B8D9B" />
+      <stop offset="100%" stop-color="#C8C7D2" />
+    </linearGradient>
+
+    <!-- Subtle Merge Node Halo -->
+    <radialGradient id="crew-wt-merge-halo" cx="357.27" cy="160.14" r="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8789B" stop-opacity="0.26" />
+      <stop offset="58%" stop-color="#CC4577" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#CC4577" stop-opacity="0" />
+    </radialGradient>
+
+    <clipPath id="crew-wt-clip">
+      <rect x="16" y="16" width="480" height="480" rx="116" />
+    </clipPath>
+  </defs>
+
+  <!-- Matte Obsidian Squircle -->
+  <g clip-path="url(#crew-wt-clip)">
+    <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-wt-bg)" />
+    <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-wt-rose-wash)" />
+
+    <!-- Subtle Architectural Blueprint Crosshair Ticks -->
+    <g stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1.5" stroke-linecap="round">
+      <line x1="128" y1="118" x2="128" y2="138" />
+      <line x1="118" y1="128" x2="138" y2="128" />
+
+      <line x1="384" y1="118" x2="384" y2="138" />
+      <line x1="374" y1="128" x2="394" y2="128" />
+
+      <line x1="128" y1="374" x2="128" y2="394" />
+      <line x1="118" y1="384" x2="138" y2="384" />
+
+      <line x1="384" y1="374" x2="384" y2="394" />
+      <line x1="374" y1="384" x2="394" y2="384" />
+
+      <line x1="258" y1="246" x2="258" y2="266" />
+      <line x1="248" y1="256" x2="268" y2="256" />
+    </g>
+
+    <!-- Quiet Perimeter Scale Ticks -->
+    <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1.5">
+      <line x1="258" y1="36" x2="258" y2="54" />
+      <line x1="258" y1="458" x2="258" y2="476" />
+      <line x1="36" y1="256" x2="54" y2="256" />
+      <line x1="458" y1="256" x2="476" y2="256" />
+    </g>
+  </g>
+  <rect x="16.75" y="16.75" width="478.5" height="478.5" rx="115.25" stroke="url(#crew-wt-rim)" stroke-width="1.5" />
+
+  <!-- Subtle Rose Merge Halo -->
+  <circle cx="357.27" cy="160.14" r="46" fill="url(#crew-wt-merge-halo)" />
+
+  <!-- Quiet Secondary Sync Branch (Monotonic C1 Mirror in Architectural Graphite) -->
+  <path
+    d="M 120 256 C 120 314, 178 334, 238 334 C 288 334, 326 336, 357.27 351.86"
+    stroke="url(#crew-wt-graphite-branch)"
+    stroke-width="14"
+    stroke-linecap="round"
+  />
+
+  <!-- Isolated Signature Rose Worktree Branch (Smooth Monotonic C1 Fork & Convergence) -->
+  <path
+    d="M 120 256 C 120 198, 178 178, 238 178 C 288 178, 326 176, 357.27 160.14"
+    stroke="url(#crew-wt-rose-branch)"
+    stroke-width="18"
+    stroke-linecap="round"
+  />
+
+  <!-- Primary Ivory Mainline C Trunk -->
+  <path
+    d="M 357.27 160.14 A 138 138 0 1 0 357.27 351.86"
+    stroke="url(#crew-wt-trunk)"
+    stroke-width="24"
+    stroke-linecap="round"
+  />
+
+  <!-- Crisp Editorial Commit & Merge Nodes -->
+  <!-- Left Root Fork Node -->
+  <g>
+    <circle cx="120" cy="256" r="22" fill="#101116" stroke="#F4F3F7" stroke-width="7" />
+    <circle cx="120" cy="256" r="6.5" fill="#F4F3F7" />
+  </g>
+
+  <!-- Active Signature Rose Worktree Commit Node -->
+  <g>
+    <circle cx="238" cy="178" r="15" fill="#101116" stroke="#E8789B" stroke-width="6" />
+    <circle cx="238" cy="178" r="4.8" fill="#FBE0EA" />
+  </g>
+
+  <!-- Quiet Graphite Sync Commit Node -->
+  <g>
+    <circle cx="238" cy="334" r="13" fill="#101116" stroke="#9A9BA8" stroke-width="5" />
+    <circle cx="238" cy="334" r="4" fill="#D8D6DF" />
+  </g>
+
+  <!-- Top-Right Signature Rose Merge Commit Node -->
+  <g>
+    <circle cx="357.27" cy="160.14" r="24" fill="#101116" stroke="#E8789B" stroke-width="7.5" />
+    <circle cx="357.27" cy="160.14" r="8.5" fill="#FBE0EA" />
+  </g>
+
+  <!-- Bottom-Right Ivory Base Commit Node -->
+  <g>
+    <circle cx="357.27" cy="351.86" r="22" fill="#101116" stroke="#EAE8F0" stroke-width="7" />
+    <circle cx="357.27" cy="351.86" r="7.5" fill="#E8789B" />
+  </g>
+</svg>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Crew — Editorial Split-Arc Rose Mark</title>
+  <defs>
+    <!-- Matte Obsidian Squircle Base -->
+    <linearGradient id="crew-mark-bg" x1="44" y1="20" x2="468" y2="492" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D1E25" />
+      <stop offset="50%" stop-color="#111217" />
+      <stop offset="100%" stop-color="#0B0C10" />
+    </linearGradient>
+
+    <!-- Ultra-Subtle Warm Rose Ambient Tint (Upper-Right Quadrant, 12% Max) -->
+    <radialGradient id="crew-mark-rose-ambient" cx="378" cy="134" r="276" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8789B" stop-opacity="0.12" />
+      <stop offset="52%" stop-color="#CC4577" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#CC4577" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Deep Velvet Rose-Plum Architectural Depth (Lower-Left) -->
+    <radialGradient id="crew-mark-velvet-depth" cx="128" cy="404" r="248" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#25111B" stop-opacity="0.50" />
+      <stop offset="60%" stop-color="#25111B" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#25111B" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Soft Editorial Top Surface Sheen -->
+    <radialGradient id="crew-mark-sheen" cx="256" cy="18" r="228" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.065" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.015" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Kumo Hairline Inner Rim (Crisp White -> Soft Rose -> Quiet Hairline) -->
+    <linearGradient id="crew-mark-rim" x1="64" y1="16" x2="448" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
+      <stop offset="38%" stop-color="#E8789B" stop-opacity="0.22" />
+      <stop offset="74%" stop-color="#FFFFFF" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05" />
+    </linearGradient>
+
+    <!-- Upper Arc: Crew Signature Rose Gradient -->
+    <linearGradient id="crew-mark-upper-rose" x1="364" y1="138" x2="114" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5A6BE" />
+      <stop offset="46%" stop-color="#E8789B" />
+      <stop offset="100%" stop-color="#CC4577" />
+    </linearGradient>
+
+    <!-- Lower Arc: Crisp Editorial Ivory Gradient -->
+    <linearGradient id="crew-mark-lower-ivory" x1="114" y1="264" x2="364" y2="372" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8D6DF" />
+      <stop offset="48%" stop-color="#EAE8F0" />
+      <stop offset="100%" stop-color="#F4F3F7" />
+    </linearGradient>
+
+    <!-- Luminous Rose Focal Node Fill & Restrained Halo -->
+    <radialGradient id="crew-mark-node-halo" cx="374" cy="256" r="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8789B" stop-opacity="0.24" />
+      <stop offset="56%" stop-color="#CC4577" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#CC4577" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Refined Editorial Rose Focal Disc (Modern Linear Sheen, Zero Skeuomorphic Glare) -->
+    <linearGradient id="crew-mark-node-core" x1="354" y1="234" x2="394" y2="278" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5A6BE" />
+      <stop offset="52%" stop-color="#E8789B" />
+      <stop offset="100%" stop-color="#CC4577" />
+    </linearGradient>
+
+    <!-- Hairline Orbital Tether Arc Gradient -->
+    <linearGradient id="crew-mark-orbit-arc" x1="324" y1="214" x2="324" y2="298" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5A6BE" stop-opacity="0.48" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#F4F3F7" stop-opacity="0.44" />
+    </linearGradient>
+
+    <clipPath id="crew-mark-clip">
+      <rect x="16" y="16" width="480" height="480" rx="116" />
+    </clipPath>
+  </defs>
+
+  <!-- Matte Obsidian Squircle Container -->
+  <g clip-path="url(#crew-mark-clip)">
+    <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-mark-bg)" />
+    <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-mark-velvet-depth)" />
+    <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-mark-rose-ambient)" />
+    <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#crew-mark-sheen)" />
+
+    <!-- Quiet Architectural Reference Hairline Circle -->
+    <circle cx="258" cy="256" r="125" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1.5" />
+  </g>
+
+  <!-- Razor-Sharp 1.5px Kumo Hairline Inner Rim -->
+  <rect x="16.75" y="16.75" width="478.5" height="478.5" rx="115.25" stroke="url(#crew-mark-rim)" stroke-width="1.5" />
+
+  <!-- Subtle Hairline Orbital Arc & Two Orbiting Crew Dots -->
+  <path d="M 324.97 214.86 A 64 64 0 0 0 324.97 297.14" stroke="url(#crew-mark-orbit-arc)" stroke-width="1.75" stroke-linecap="round" />
+  <circle cx="324.97" cy="214.86" r="7.5" fill="#F5A6BE" />
+  <circle cx="324.97" cy="297.14" r="7.5" fill="#E6E4EC" />
+
+  <!-- Upper Split-Arc C: Signature Rose (#F5A6BE -> #E8789B -> #CC4577) -->
+  <path
+    d="M 365.90 151.80 A 150 150 0 0 0 108.21 248.00 L 158.32 248.00 A 100 100 0 0 1 329.93 186.53 A 25 25 0 0 0 365.90 151.80 Z"
+    fill="url(#crew-mark-upper-rose)"
+  />
+
+  <!-- Lower Split-Arc C: Crisp Ivory (#F4F3F7 -> #D8D6DF) -->
+  <path
+    d="M 108.21 264.00 A 150 150 0 0 0 365.90 360.20 A 25 25 0 0 0 329.93 325.47 A 100 100 0 0 1 158.32 264.00 Z"
+    fill="url(#crew-mark-lower-ivory)"
+  />
+
+  <!-- Luminous Signature Rose Focal Node at C Opening -->
+  <circle cx="374" cy="256" r="56" fill="url(#crew-mark-node-halo)" />
+  <circle cx="374" cy="256" r="34" stroke="#E8789B" stroke-opacity="0.28" stroke-width="1.5" />
+  <circle cx="374" cy="256" r="24" fill="url(#crew-mark-node-core)" />
+  <circle cx="374" cy="256" r="9.5" fill="#FBE0EA" fill-opacity="0.88" />
+</svg>

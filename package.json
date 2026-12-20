@@ -1,0 +1,41 @@
+{
+  "name": "crew-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Crew — Independent Electron shared AI coding workspace with isolated Git worktrees, explicit proposal approval, saved agent teams, real PTY terminals, and GitHub integration.",
+  "license": "MIT",
+  "main": "dist/desktop/main.cjs",
+  "scripts": {
+    "dev:renderer": "vite",
+    "build:renderer": "vite build",
+    "build:node": "node scripts/build-node.mjs",
+    "build": "npm run typecheck && npm run build:renderer && npm run build:node",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "start": "npm run build && env -u ELECTRON_RUN_AS_NODE electron dist/desktop/main.cjs",
+    "server": "npm run build:node && node dist/service/standalone.mjs",
+    "package:mac": "npm run build && node scripts/package-mac.mjs",
+    "test": "npm run build:node && node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.10.0",
+    "@xterm/xterm": "^5.5.0",
+    "dompurify": "^3.5.1",
+    "lucide-react": "^0.475.0",
+    "marked": "^15.0.7",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/dompurify": "^3.0.5",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/ws": "^8.5.14",
+    "@vitejs/plugin-react": "^4.7.0",
+    "electron": "45.5.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.2.0"
+  }
+}

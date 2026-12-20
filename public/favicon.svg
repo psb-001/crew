@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>Crew Favicon</title>
+  <defs>
+    <!-- High-Contrast Matte Obsidian Squircle -->
+    <linearGradient id="crew-fav-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D1E25" />
+      <stop offset="100%" stop-color="#0B0C10" />
+    </linearGradient>
+
+    <!-- Subtle Warm Rose Ambient Tint -->
+    <radialGradient id="crew-fav-ambient" cx="47" cy="17" r="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8789B" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#CC4577" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Crisp Kumo Hairline Rim -->
+    <linearGradient id="crew-fav-rim" x1="8" y1="2" x2="56" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18" />
+      <stop offset="45%" stop-color="#E8789B" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.07" />
+    </linearGradient>
+
+    <!-- Upper Split-Arc C: Signature Rose -->
+    <linearGradient id="crew-fav-upper" x1="46" y1="16" x2="11" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5A6BE" />
+      <stop offset="48%" stop-color="#E8789B" />
+      <stop offset="100%" stop-color="#CC4577" />
+    </linearGradient>
+
+    <!-- Lower Split-Arc C: Crisp Ivory -->
+    <linearGradient id="crew-fav-lower" x1="11" y1="33" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D8D6DF" />
+      <stop offset="100%" stop-color="#F4F3F7" />
+    </linearGradient>
+
+    <!-- Signature Rose Focal Dot -->
+    <linearGradient id="crew-fav-dot" x1="43" y1="27" x2="52" y2="37" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5A6BE" />
+      <stop offset="52%" stop-color="#E8789B" />
+      <stop offset="100%" stop-color="#CC4577" />
+    </linearGradient>
+  </defs>
+
+  <!-- Full-Bleed High-Contrast Obsidian Squircle Tuned for 16px-32px Tabs -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#crew-fav-bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#crew-fav-ambient)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="url(#crew-fav-rim)" stroke-width="1.5" />
+
+  <!-- Simplified High-Contrast Split-Arc C (8px Bold Wall Thickness) -->
+  <path
+    d="M 45.75 17.76 A 20.5 20.5 0 0 0 10.55 30.60 L 18.58 30.60 A 12.5 12.5 0 0 1 39.99 23.32 A 4 4 0 0 0 45.75 17.76 Z"
+    fill="url(#crew-fav-upper)"
+  />
+  <path
+    d="M 10.55 33.40 A 20.5 20.5 0 0 0 45.75 46.24 A 4 4 0 0 0 39.99 40.68 A 12.5 12.5 0 0 1 18.58 33.40 Z"
+    fill="url(#crew-fav-lower)"
+  />
+
+  <!-- Signature Rose Focal Dot at C Opening -->
+  <circle cx="47.5" cy="32" r="4.8" fill="url(#crew-fav-dot)" />
+</svg>
